@@ -4,7 +4,7 @@
 		<div class="row justify-center">
 			<!-- SALA DE COMUNICACIONES -->
 
-			<q-card class="col-sm-8 col q-pa-sm">
+			<q-card class="col-12 col-sm-8 q-pa-sm">
 				
 				<!-- <div class="col text-h5 text-white bg-red-10 q-pa-md q-mb-md"></div> -->
 				<cmp_Titol1 

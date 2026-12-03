@@ -3,7 +3,7 @@
 	<div class="columns items-center q-mt-md">
 		<div class="row justify-center">
 
-			<q-card class="col-sm-8 col q-pa-sm q-mt-lg">
+			<q-card class="col-12 col-sm-8 q-pa-sm q-mt-lg">
 				<cmp_Titol1 titol="FIRMA BIOMÉTRICA Y GESTOR DE TURNOS" />
 
         <!-- FIRMA BIOMETRICA -->
@@ -221,7 +221,7 @@
 			</q-card>
 
 
-			<div class="col-sm-8 col q-pa-sm">
+			<div class="col-12 col-sm-8 q-pa-sm">
 				<cmp_inputText 
 					etiqueta="OBSERVACIONES (INSTALACIONES):" 
 					arrCamps="['instalacionsComunicacions', 'observacions']"

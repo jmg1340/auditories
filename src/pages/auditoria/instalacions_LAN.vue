@@ -1,7 +1,7 @@
 <template>
   <div class="columns items-center q-mt-md">
     <div class="row justify-center">
-      <q-card class="col-sm-8 col q-pa-sm">
+      <q-card class="col-12 col-sm-8 q-pa-sm">
         <cmp_Titol1 titol="LAN" />
 
         <!-- EQUIPOS -->

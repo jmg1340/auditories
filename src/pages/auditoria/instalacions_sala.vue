@@ -4,7 +4,7 @@
 		<div class="row justify-center">
 
 
-			<q-card class="col-sm-8 col q-pa-sm">
+			<q-card class="col-12 col-sm-8 q-pa-sm">
 
 
 				<!-- SALA DE COMUNICACIONES -->
