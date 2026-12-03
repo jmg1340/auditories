@@ -1,13 +1,12 @@
 <template>
   <div class="column items-center q-mt-md">
-    <div class="row justify-center q-gutter-sm">
-      <div class="col-12 col-sm-8 q-pa-sm">
+    <div class="row justify-center">
+      <q-card class="col-12 col-sm-8 q-pa-sm">
         <cmp_Titol1 titol="OBSERVACIONES / ACCIONES DE MEJORA" />
-      </div>
 
       <!-- OBSERVACIONES -->
 
-      <q-card class="column col-12 col-sm-6 q-mb-md">
+      <q-card class="column q-mb-md">
         <cmp_Titol2 titol="OBSERVACIONES" />
         <q-card-section class="column">
           <cmp_inputCheckBox
@@ -145,7 +144,7 @@
 
       <!-- NO CONFORMIDADES -->
 
-      <q-card class="col-12 col-sm-6 q-mb-md">
+      <q-card class="q-mb-md">
         <cmp_Titol2 titol="NO CONFORMIDADES" />
         <q-card-section class="column">
           <!-- <cmp_inputCheckBox
@@ -200,6 +199,7 @@
 
           <!-- <cmp_inputText etiqueta="Otros:" arrCamps="['accionsMillora', 'NC', 'altres']" /> -->
         </q-card-section>
+      </q-card>
       </q-card>
     </div>
   </div>
