@@ -1,6 +1,6 @@
 # App auditories
 
-Aplicació web (Quasar 1 / Vue 2) per fer **auditories internes DTIC als centres** amb una check list. Funciona del tot al navegador: les dades es guarden a `localStorage` i es poden exportar o importar en JSON. A partir de les respostes, genera el PDF de la check list (plantilla v.14) i proposa frases per a l'informe.
+Aplicació web (Quasar 1 / Vue 2) per fer **auditories internes DTIC als centres** amb una check list. Un servidor petit al portàtil ([`servidor/server.js`](servidor/server.js)) serveix l'app i en desa les dades, perquè el portàtil i el mòbil comparteixin les mateixes auditories (vegeu [Dades compartides](#dades-compartides-portàtil-i-mòbil)). A més, cada navegador en guarda una còpia a `localStorage`, i les dades es poden exportar o importar en JSON. A partir de les respostes, genera el PDF de la check list (plantilla v.14) i proposa frases per a l'informe.
 
 ## Requisits i posada en marxa
 
@@ -15,17 +15,40 @@ npm install
 | --- | --- |
 | Desenvolupament (hot reload, obre el navegador) | `npm run dev` |
 | Build de producció (sortida a `dist/spa`) | `npm run build` |
+| Servidor de l'app i de les dades, per provar-lo sense PM2 (port 3003) | `npm run servidor` |
 
 Els scripts de `package.json` posen `NODE_OPTIONS=--openssl-legacy-provider` perquè webpack 4 funcioni amb Node 17 o posterior. Tingueu en compte que:
 
 - La sintaxi `VAR=valor ordre` només funciona en shells POSIX (Git Bash, Linux, macOS). En PowerShell o cmd, cal executar `quasar dev` / `quasar build` directament (o `npx quasar dev`) i, si cal, definir abans la variable (`$env:NODE_OPTIONS="--openssl-legacy-provider"`).
 - Amb Node 16 o anterior aquesta opció no existeix: n'hi ha prou amb `npx quasar dev` / `npx quasar build`, sense la variable.
 
+## Dades compartides (portàtil i mòbil)
+
+L'app té dues parts:
+
+- **Frontend:** la carpeta `dist/spa`, amb l'HTML, el JS i el CSS. La genera `npx quasar build`.
+- **Servidor:** [`servidor/server.js`](servidor/server.js). Envia aquests fitxers al navegador i desa o retorna les dades a `dades/auditories.json`. **L'arrenca PM2** (entrada `Auditories_IA`, port 3003), no l'has d'arrencar tu.
+
+### Què executo i quan
+
+| Quan | Què |
+| --- | --- |
+| Només un cop | A `C:\Users\1340\projectes\PM2\processos.config.js`, fer que l'entrada `Auditories_IA` arrenqui `servidor/server.js` en lloc de `serve`, i reiniciar-la (`pm2 delete` / `pm2 start` / `pm2 save`). Detalls a [servidor/README.md](servidor/README.md) |
+| Cada cop que canviï el codi de l'app | `npx quasar build`. No cal tocar PM2: el servidor llegeix `dist/spa` a cada petició |
+| Per fer-la servir | `http://localhost:3003` (portàtil) o `http://<IP-portàtil>:3003` (mòbil, a la mateixa wifi) |
+
+Compte:
+
+- `npm run build` **no** arrenca el servidor: compila, igual que `npx quasar build`.
+- `npm run servidor` només serveix per provar el servidor sense PM2. Si PM2 ja és en marxa, falla perquè el port 3003 està ocupat.
+- Feu servir l'app sempre pel port 3003, també al portàtil. El `localStorage` de `quasar dev` (port 8080) és un altre, tot i que el proxy de `quasar.conf.js` també envia `/api` al servidor.
+- Abans de canviar de dispositiu, premeu **Guardar** al que esteu fent servir i recarregueu la pàgina a l'altre. Guanya l'últim que desa, i la versió anterior queda a `dades/auditories.bak.json`.
+
 ## Ús de l'aplicació
 
 ### Llistat d'auditories (`/`)
 
-Pantalla inicial. Carrega les auditories de `localStorage` (clau `keyArrAuditories`) i permet crear-ne una de nova, editar-la o eliminar-la. El menú lateral dona accés a:
+Pantalla inicial. Carrega les auditories del servidor (`GET /api/auditories`). Si el servidor és buit o no respon, les carrega de `localStorage` (clau `keyArrAuditories`). Permet crear-ne una de nova, editar-la o eliminar-la. El menú lateral dona accés a:
 
 | Opció | Ruta | Què fa |
 | --- | --- | --- |
@@ -35,7 +58,7 @@ Pantalla inicial. Carrega les auditories de `localStorage` (clau `keyArrAuditori
 | Substituir auditoria | `/carregarAuditoria` | Reemplaça l'objecte d'una auditoria pel JSON enganxat. |
 | Proves | `/proves` | Pàgina de proves (desenvolupament). |
 
-> Importar només modifica les dades en memòria. Després cal **desar** (icona de disquet) perquè quedin a `localStorage`.
+> Importar només modifica les dades en memòria. Després cal **desar** (icona de disquet) perquè quedin al servidor i a `localStorage`.
 
 ### Edició d'una auditoria (`/auditoria/...`)
 
@@ -56,14 +79,14 @@ El menú lateral també ofereix:
 
 - **CheckList PDF** (`/auditoria/checkList`): genera el PDF de la check list v.14. Hi ha una opció antiga basada en pdfmake (`/auditoria/pdf`), que està desactivada al menú.
 - **Frases Informe** (`/auditoria/frases`): proposa frases per a l'informe segons les respostes.
-- **Guardar**: desa totes les auditories a `localStorage`.
+- **Guardar**: desa totes les auditories al servidor (`PUT /api/auditories`) i a `localStorage`. Si el servidor no respon, surt un avís taronja i només es desen en local.
 
 ## Estructura del projecte
 
 ```
 src/
 ├── App.vue, index.template.html   # index.template.html carrega scripts globals (pdfmake, pdfkit, pàgines checklist)
-├── boot/axios.js                  # registra $axios (no s'usa per a dades: l'app no té backend)
+├── boot/axios.js                  # registra $axios (crides a /api/auditories del servidor)
 ├── router/routes.js               # rutes (vegeu les taules anteriors)
 ├── layouts/
 │   ├── MyLayout.vue               # layout general (llistat, importar, exportar...)
@@ -119,7 +142,7 @@ Les auditories desades abans del canvi es poden posar al dia amb **Exportar → 
 
 ### Persistència
 
-No hi ha servidor. Les dades només es guarden a `localStorage` quan es prem **Guardar**. Per fer còpies de seguretat o passar dades a un altre equip, feu servir **Exportar** i **Importar**.
+Quan es prem **Guardar**, les dades es desen al servidor del portàtil (`dades/auditories.json`, que no va al repositori) i també a `localStorage` com a còpia local. En obrir l'app, es carreguen del servidor, i si no respon, de `localStorage`. Vegeu [Dades compartides](#dades-compartides-portàtil-i-mòbil) i [servidor/README.md](servidor/README.md). Per fer còpies de seguretat o passar dades a un equip fora de la xarxa, feu servir **Exportar** i **Importar**.
 
 ## Notes
 

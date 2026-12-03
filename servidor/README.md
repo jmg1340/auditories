@@ -1,0 +1,83 @@
+# Compartir les dades entre portàtil i mòbil
+
+Branca: `sincronitzacio-dades` — data: 2026-12-03
+
+## Problema
+L'app desava les auditories al `localStorage` de cada navegador. Per això el mòbil i el portàtil tenien cadascun les seves pròpies dades. Volíem que tots dos veiessin i desessin **les mateixes** dades, sense fer servir cap base de dades al núvol.
+
+## Solució
+Un servidor petit en Node ([server.js](server.js)) que s'executa al portàtil amb PM2. Substitueix `serve`, que només servia fitxers. Fa tres coses:
+
+- Serveix l'app compilada (`dist/spa`), igual que `serve -s`.
+- `GET /api/auditories` → retorna `dades/auditories.json` (o `[]` si encara no existeix).
+- `PUT /api/auditories` → desa les auditories a `dades/auditories.json`. Abans copia la versió anterior a `dades/auditories.bak.json`.
+
+Detalls:
+- Només fa servir mòduls de Node (`http`, `fs`, `path`, `os`), sense dependències, i funciona amb Node v16.20.2.
+- Escolta a `0.0.0.0` al port `PORT` (per defecte 3003). En arrencar, mostra les adreces de la xarxa.
+- Desa primer en un fitxer temporal i després el reanomena, de manera que una desada interrompuda no fa malbé el fitxer bo.
+- Rebutja les dades que no són una llista JSON (error 400) i les de més de 50 MB (error 413).
+- No deixa llegir fitxers de fora de `dist/spa` (error 403).
+- La carpeta `dades/` és al `.gitignore`: les auditories reals no es pugen al repositori.
+
+## Canvis fets
+| Fitxer | Canvi |
+|---|---|
+| `servidor/server.js` | Nou: servidor de l'app i de l'API de dades |
+| `package.json` | Script `npm run servidor` (per provar-lo sense PM2) |
+| `.gitignore` | S'hi afegeix `/dades` |
+| `src/layouts/MyLayout.vue`, `src/layouts/AuditoriaLayout.vue` | **Guardar** desa al `localStorage` i també al servidor (`PUT /api/auditories`). Si el servidor no respon, surt l'avís taronja «Només guardat en local» |
+| `src/pages/Index.vue` | En obrir l'app, carrega primer del servidor. Si el servidor és buit o no respon, fa servir el `localStorage` (si no respon, mostra un avís) |
+| `quasar.conf.js` | Proxy `/api` → `http://localhost:3003` per a `quasar dev` |
+
+## Proves fetes
+Amb una còpia aïllada del servidor (port 3013): lectura buida, desada, relectura amb accents, segona desada amb còpia `.bak`, JSON erroni → 400, rutes de l'app → `index.html`, ruta fora de `dist/spa` → 403. Totes correctes.
+
+## Passos pendents (a fer manualment)
+1. **Compilar:** `npx quasar build`. Quan el vaig llançar des de Claude va fallar amb `EPERM` per falta de permisos sobre `dist/`. Si torna a fallar, primer fer `pm2 stop Auditories_IA`.
+2. **PM2:** a `C:\Users\1340\projectes\PM2\processos.config.js`, substituir l'entrada `Auditories_IA` per:
+   ```js
+   {
+     name: "Auditories_IA",
+     script: "C:\\Users\\1340\\projectes\\quasar\\auditoria_IA\\servidor\\server.js",
+     cwd: "C:\\Users\\1340\\projectes\\quasar\\auditoria_IA",
+     env: { PORT: 3003 },
+     exec_mode: "fork"
+   }
+   ```
+   No s'hi ha d'activar `watch`: cada desada canvia `dades/` i reiniciaria el procés.
+3. **Reiniciar:** des de la carpeta `PM2`:
+   ```
+   pm2 delete Auditories_IA
+   pm2 start processos.config.js --only Auditories_IA
+   pm2 save
+   pm2 logs Auditories_IA --lines 10
+   ```
+4. **Primera càrrega:** obrir `http://localhost:3003` al portàtil i prémer **Guardar**. Ha de sortir «Guardat al servidor (N auditories)». Així les dades del `localStorage` passen al servidor.
+5. Provar-ho al mòbil (`http://192.168.7.113:3003`) i, si tot va bé, fer el commit a la branca `sincronitzacio-dades`.
+
+## Què executo i quan
+L'app té dues parts:
+- **Frontend:** la carpeta `dist/spa`, amb l'HTML, el JS i el CSS. La genera `npx quasar build`.
+- **Servidor:** `servidor/server.js`. Envia aquests fitxers al navegador i desa o retorna les dades. **L'arrenca PM2**, no l'has d'arrencar tu.
+
+| Quan | Què |
+|---|---|
+| Només un cop | Canviar l'entrada `Auditories_IA` de PM2 i reiniciar-la (vegeu els passos pendents 2 i 3) |
+| Cada cop que canviï el codi de l'app | `npx quasar build`. No cal tocar PM2 |
+| Per fer-la servir | `http://localhost:3003` (portàtil) o `http://192.168.7.113:3003` (mòbil) |
+
+Compte:
+- `npm run build` **no** arrenca el servidor: compila, com `npx quasar build`. A més, la sintaxi `NODE_OPTIONS=...` d'aquest script no funciona a Windows.
+- `npm run servidor` només serveix per provar el servidor sense PM2. Si PM2 ja és en marxa, falla perquè el port 3003 està ocupat.
+
+## Ús diari
+- Fer servir l'app sempre a través del port 3003, tant al portàtil (`http://localhost:3003`) com al mòbil (`http://<IP-portàtil>:3003`).
+- Quan hi hagi canvis a l'app: `npx quasar build`. No cal reiniciar PM2.
+- Abans de canviar de dispositiu: **Guardar** al que s'està fent servir i **recarregar la pàgina** a l'altre.
+
+## Limitacions
+- El portàtil ha d'estar encès, amb PM2 en marxa i a la mateixa wifi que el mòbil.
+- Guanya l'últim que desa. Si s'edita alhora als dos dispositius, es perden els canvis del primer que desa. La còpia `dades/auditories.bak.json` permet recuperar la versió anterior.
+- Si el Firewall de Windows tenia la regla lligada a `serve` i no a Node, el primer cop pot tornar a demanar permís per al port 3003. Cal acceptar-lo per a xarxes privades.
+- El `localStorage` de cada dispositiu continua com a còpia local de seguretat.

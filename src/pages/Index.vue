@@ -142,20 +142,40 @@ export default {
   		loadAuditories: function() {
   			// console.log("keyArrAuditories: " + this.$q.localStorage.getItem("keyArrAuditories"))
 
-  			let promesa = new Promise ( (resolve, reject) => {
+  			// Carrega del localStorage (copia local), si n'hi ha
+  			const carregarDeLocal = () => {
+	  			if ( this.$q.localStorage.has("keyArrAuditories") ) {
+	  				this.$store.dispatch("mAuditoria/actCarregarAuditories", this.$q.localStorage.getItem("keyArrAuditories"))
+	  			}
+  			}
 
-	  			if ( this.carregarAuditories ) {
-		  			if ( this.$q.localStorage.has("keyArrAuditories") ) {
-		  				this.$store.dispatch("mAuditoria/actCarregarAuditories", this.$q.localStorage.getItem("keyArrAuditories"))
-		  				resolve ()
-		  			}
-		  		} else {
-		  			reject ()
-		  		}
+  			if ( !this.carregarAuditories ) return Promise.reject()
 
-  			})
-
-  			return promesa
+  			// Primer s'intenta el servidor del portatil (dades compartides entre mobil i portatil)
+  			return this.$axios.get("/api/auditories")
+  				.then( (resposta) => {
+  					const dades = resposta.data
+  					// Si respon un altre servidor (p. ex. `serve` retorna HTML), no son dades
+  					if ( !Array.isArray(dades) ) throw new Error("Resposta inesperada del servidor")
+  					if ( dades.length > 0 ) {
+  						this.$store.dispatch("mAuditoria/actCarregarAuditories", dades)
+  					} else {
+  						// Servidor buit (primera vegada): es fan servir les dades locals
+  						carregarDeLocal()
+  					}
+  				})
+  				.catch( (e) => {
+  					console.log("Servidor no disponible, es carrega del localStorage:", e)
+  					carregarDeLocal()
+  					this.$q.notify({
+  						color: "orange-9",
+  						textColor: "white",
+  						message: "Servidor no disponible: es mostren les dades locals d'aquest dispositiu.",
+  						position: "top",
+  						multiLine: true,
+  						timeout: 4000
+  					})
+  				})
   		},
 
   		comprovarExistenciaNovesPropietats: function() {
