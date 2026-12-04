@@ -7,10 +7,19 @@ export function mutCarregarAuditories ( state, arrAuditories ) {
 	state.carregarAuditories = false
 }
 
+// Substitueix TOTES les auditories per les importades (JSON d'una llista)
 export function mutImportarAuditories ( state, dadesImportacioAuditories ) {
 	const arrAuditories = JSON.parse(dadesImportacioAuditories)
 	assegurarUids(arrAuditories)
 	state.auditories = arrAuditories
+	state.carregarAuditories = false
+}
+
+// Afegeix les auditories importades (llista d'objectes) a les existents
+export function mutAfegirAuditories ( state, arrAuditories ) {
+	assegurarUids(arrAuditories)
+	arrAuditories.forEach( (auditoria) => state.auditories.push(auditoria) )
+	state.carregarAuditories = false
 }
 
 

@@ -69,7 +69,7 @@
 </style>
 
 <script>
-import { desarAuditories } from "../js/desarAuditories"
+import { carregarAuditories } from "../js/carregarAuditories"
 
 export default {
 	name: 'PageIndex',
@@ -142,52 +142,8 @@ export default {
 
   	methods : {
   		loadAuditories: function() {
-  			// console.log("keyArrAuditories: " + this.$q.localStorage.getItem("keyArrAuditories"))
-
-  			// Carrega les auditories al store. Retorna quantes no tenien uidAuditoria
-  			// (la mutacio n'hi assigna un de nou, que cal desar perque tots els dispositius el comparteixin)
-  			const carregar = (dades) => {
-  				const senseUid = dades.filter( (a) => a && !a.uidAuditoria ).length
-  				this.$store.dispatch("mAuditoria/actCarregarAuditories", dades)
-  				return senseUid
-  			}
-
-  			// Carrega del localStorage (copia local), si n'hi ha
-  			const carregarDeLocal = () => {
-	  			if ( this.$q.localStorage.has("keyArrAuditories") ) {
-	  				return carregar(this.$q.localStorage.getItem("keyArrAuditories"))
-	  			}
-	  			return 0
-  			}
-
-  			if ( !this.carregarAuditories ) return Promise.reject()
-
-  			// Primer s'intenta el servidor del portatil (dades compartides entre mobil i portatil)
-  			return this.$axios.get("/api/auditories")
-  				.then( (resposta) => {
-  					const dades = resposta.data
-  					// Si respon un altre servidor (p. ex. `serve` retorna HTML), no son dades
-  					if ( !Array.isArray(dades) ) throw new Error("Resposta inesperada del servidor")
-  					// Si el servidor es buit (primera vegada), es fan servir les dades locals
-  					const senseUid = (dades.length > 0) ? carregar(dades) : carregarDeLocal()
-  					// Es desen de seguida els identificadors nous (o les dades locals, si el servidor era buit)
-  					if ( senseUid > 0 ) {
-  						console.log("Assignats " + senseUid + " uidAuditoria nous: es desen al servidor")
-  						return desarAuditories(this, { silenci: true })
-  					}
-  				})
-  				.catch( (e) => {
-  					console.log("Servidor no disponible, es carrega del localStorage:", e)
-  					carregarDeLocal()
-  					this.$q.notify({
-  						color: "orange-9",
-  						textColor: "white",
-  						message: "Servidor no disponible: es mostren les dades locals d'aquest dispositiu.",
-  						position: "top",
-  						multiLine: true,
-  						timeout: 4000
-  					})
-  				})
+  			// Del servidor o, si no respon, de localStorage (src/js/carregarAuditories.js)
+  			return carregarAuditories(this)
   		},
 
   		comprovarExistenciaNovesPropietats: function() {

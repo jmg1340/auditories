@@ -12,6 +12,10 @@ export function actImportarAuditories ( context, dadesImportacioAuditories ) {
 	context.commit("mutImportarAuditories", dadesImportacioAuditories)
 }
 
+export function actAfegirAuditories ( context, arrAuditories ) {
+	context.commit("mutAfegirAuditories", arrAuditories)
+}
+
 
 
 

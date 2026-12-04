@@ -69,8 +69,8 @@ export default {
 
       SAI : {
 				tipus: {
-					SAI: null,
-					RegletaProtegida: null,
+					SAI: false,
+					RegletaProtegida: false,
 					observacions: ""
 				},
         estatSAI: null,	// valor 1 - 5
@@ -276,20 +276,20 @@ export default {
 
     LAN : {
       equips: {
-      	NFS_Cisco2911: null,
-      	NFS_Tiny: null,
-      	NFS_RaspBerry: null,
-      	Switch1: null,
-      	Switch2: null,
-      	Switch3: null,
-      	Switch4: null,
-      	Switch5: null,
-      	CM_Pal: null,
-      	CM_Bkp: null,
-      	RouterCisco1100: null,
-      	RouterCisco1121: null,
-      	RouterCiscoASR920: null,
-      	RouterMikrotik: null
+      	NFS_Cisco2911: false,
+      	NFS_Tiny: false,
+      	NFS_RaspBerry: false,
+      	Switch1: false,
+      	Switch2: false,
+      	Switch3: false,
+      	Switch4: false,
+      	Switch5: false,
+      	CM_Pal: false,
+      	CM_Bkp: false,
+      	RouterCisco1100: false,
+      	RouterCisco1121: false,
+      	RouterCiscoASR920: false,
+      	RouterMikrotik: false
       },
       SWidentificats: {  // estan identificats ?
         existeix: null,		// true / false

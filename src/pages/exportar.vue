@@ -3,7 +3,7 @@
     <div class="column text-center q-mb-lg text-h5">EXPORTAR</div>
 
     <q-card class="row justify-around q-pa-md bg-orange-1">
-      <q-btn dense @click="exportar" noCaps class="q-ml-sm" color="blue-10">EXPORTAR auditorías a 'auditorias.json'</q-btn>
+      <q-btn dense @click="exportar" noCaps class="q-ml-sm" color="blue-10">EXPORTAR {{ hiHaSeleccio ? 'auditoría' : 'auditorías' }} a '{{ nomFitxer }}'</q-btn>
       <q-btn dense @click="copiar" noCaps class color="blue-10">COPIAR auditorías a portapapeles</q-btn>
     </q-card>
 
@@ -68,8 +68,10 @@ export default {
         });
     },
 
+    // Exporta l'auditoria seleccionada al desplegable o, si no n'hi ha cap, totes
     exportar: function() {
-      const status = exportFile("auditorias.json", JSON.stringify(this.arrAuditories));
+      const dadesExportar = this.hiHaSeleccio ? this.arrAuditories[parseInt(this.index)] : this.arrAuditories
+      const status = exportFile(this.nomFitxer, JSON.stringify(dadesExportar));
 
       if (status === true) {
         // browser allowed it
@@ -86,6 +88,24 @@ export default {
   computed: {
 		arrAuditories: function(){
 			return this.$store.state.mAuditoria.auditories
+		},
+
+		// Hi ha una auditoria concreta seleccionada al desplegable ("todas las auditorias" es "")
+		hiHaSeleccio: function() {
+			return this.index !== "" && this.index !== null && this.arrAuditories[parseInt(this.index)] !== undefined
+		},
+
+		// auditorias.json, o auditoria_<centre>_<data>.json si n'hi ha una de seleccionada
+		nomFitxer: function() {
+			if (!this.hiHaSeleccio) return "auditorias.json"
+			const auditoria = this.arrAuditories[parseInt(this.index)]
+			const dades = auditoria.dadesCentre || {}
+			const parts = [dades.nomCentre || auditoria.nomCentre || "sin_nombre", dades.data || auditoria.data || ""]
+			const nom = parts.filter((p) => p).join("_")
+				.normalize("NFD").replace(/[̀-ͯ]/g, "") // treu accents
+				.replace(/[^A-Za-z0-9_-]+/g, "_")
+				.replace(/^_+|_+$/g, "")
+			return "auditoria_" + nom + ".json"
 		},
 		
 		dades: function() {
@@ -110,9 +130,12 @@ export default {
 		opcionsDesplegable: function() {
 			
 			let arrDespl = this.arrAuditories.map( function(element, index, array){
-				console.log("element.nomCentre: " + element.nomCentre)
+				// Nom del centre i data son a dadesCentre (les auditories antigues, v13, els tenien al primer nivell)
+				const dades = element.dadesCentre || {}
+				const nomCentre = dades.nomCentre || element.nomCentre || "(sin nombre)"
+				const data = dades.data || element.data
 				return {
-					etiqueta: element.nomCentre,
+					etiqueta: nomCentre + (data ? "  —  " + data : ""),
 					valor: index
 				}
 			})

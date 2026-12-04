@@ -69,7 +69,8 @@ module.exports = function (ctx) {
         'QAvatar',
         'QBadge',
         'QMenu',
-        'QSpinner'
+        'QSpinner',
+        'QFile'
       ],
 
       directives: [

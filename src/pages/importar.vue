@@ -1,257 +1,261 @@
 <template>
-  <q-page class="q-pa-md q-gutter-md">
+	<q-page class="q-pa-md">
+		<div class="column items-center">
+			<div style="width: 100%; max-width: 800px">
 
+				<div class="text-center q-mb-lg text-h5">IMPORTAR</div>
 
+				<!-- 1. ORIGEN: FITXER .json (o contingut enganxat) -->
+				<q-card class="q-pa-md">
+					<div class="text-subtitle1 text-weight-medium q-mb-sm">1. Selecciona el fichero JSON exportado</div>
 
-      <div class="rows">
-        <div class="text-center q-mb-lg text-h5">IMPORTAR</div>
-        <q-input v-model="dadesImportacio" label="Pegar el contenido del fichero JSON a importar" dense bg-color="brown-2" color="red-10" class="q-mt-md" autogrow filled />
-        <q-btn dense @click="importar" class=" q-mt-sm q-mr-sm" color="blue-10" >Importar</q-btn>
-        <q-btn dense @click="dadesAmbNovesProps" class="q-mt-sm q-mr-sm" color="blue-10" >Añadir posibles campos nuevos</q-btn>
-        <p class="text-red-8 q-mt-md">* Después de hacer la importación sería conveniente guardar la información en el localStorage</p>
+					<q-file
+						v-model="fitxer"
+						accept=".json,application/json"
+						label="Fichero .json (todas las auditorías o una sola)"
+						filled
+						clearable
+						@input="llegirFitxer"
+					>
+						<template v-slot:prepend>
+							<q-icon name="attach_file" />
+						</template>
+					</q-file>
 
+					<q-expansion-item dense dense-toggle label="...o pega el contenido del fichero" class="q-mt-sm text-grey-8">
+						<q-input
+							v-model="textEnganxat"
+							type="textarea"
+							label="Contenido JSON"
+							dense
+							filled
+							autogrow
+							bg-color="brown-2"
+							color="red-10"
+							class="q-mt-sm"
+						/>
+						<q-btn
+							dense
+							no-caps
+							color="blue-10"
+							class="q-mt-sm"
+							label="Leer el contenido pegado"
+							:disable="!textEnganxat"
+							@click="processarText(textEnganxat, 'el contenido pegado')"
+						/>
+					</q-expansion-item>
+				</q-card>
 
-    		<!-- <pre>{{ dades }}</pre> -->
+				<!-- ERROR DE LECTURA -->
+				<q-card v-if="error" class="q-pa-md q-mt-md bg-red-1 text-red-9">
+					<q-icon name="error" class="q-mr-sm" />{{ error }}
+				</q-card>
 
+				<!-- 2. AUDITORIES TROBADES I IMPORTACIO -->
+				<q-card v-if="auditoriesLlegides" class="q-pa-md q-mt-md">
+					<div class="text-subtitle1 text-weight-medium">
+						2. {{ auditoriesLlegides.length === 1 ? '1 auditoría encontrada' : auditoriesLlegides.length + ' auditorías encontradas' }}
+						en {{ origen }}
+					</div>
 
-    	</div>
+					<q-list dense separator class="q-my-sm">
+						<q-item v-for="(auditoria, index) in auditoriesLlegides" :key="index">
+							<q-item-section>{{ etiqueta(auditoria) }}</q-item-section>
+						</q-item>
+					</q-list>
 
+					<div class="text-caption q-mb-md" :class="campsAfegits > 0 ? 'text-blue-10' : 'text-grey-7'">
+						<q-icon name="playlist_add" class="q-mr-xs" />
+						<template v-if="campsAfegits > 0">
+							Se han añadido {{ campsAfegits }} campos nuevos de la plantilla actual que no estaban en el fichero.
+						</template>
+						<template v-else>
+							El fichero ya contiene todos los campos de la plantilla actual.
+						</template>
+					</div>
 
+					<q-btn
+						color="blue-10"
+						icon="file_download"
+						label="Importar"
+						:loading="important"
+						:disable="!auditoriesCarregades"
+						@click="preguntarMode"
+					/>
+					<span v-if="!auditoriesCarregades" class="q-ml-md text-caption text-grey-7">Cargando las auditorías de la app...</span>
+				</q-card>
 
-
-
-
-
-  </q-page>
+			</div>
+		</div>
+	</q-page>
 </template>
 
-<style>
-</style>
-
 <script>
-import { copyToClipboard } from 'quasar'
-import { exportFile } from 'quasar'
+import { carregarAuditories } from "../js/carregarAuditories"
+import { desarAuditories } from "../js/desarAuditories"
+import { completarAuditoria } from "../js/completarAuditoria"
+
+function esObjectePla (valor) {
+	return valor !== null && typeof valor === 'object' && !Array.isArray(valor)
+}
 
 export default {
 	name: 'PageImportar',
 
-	created () {
+	data () {
+		return {
+			fitxer: null,
+			textEnganxat: "",
+			origen: "",
+			error: "",
+			auditoriesLlegides: null, // auditories del fitxer, ja completades amb la plantilla
+			campsAfegits: 0,
+			auditoriesCarregades: false, // les de l'app (cal tenir-les abans d'afegir-hi les importades)
+			important: false
+		}
 	},
 
-
-	data () {
-	  	return {
-	  		index: "",
-	  		esJSONstringify: false,
-	  		novesPropietats: false,
-        dadesImportacio: ""
-	  	}
-  	},
-
-  	methods : {
-
-      copiar: function(){
-        copyToClipboard(this.dades)
-        .then(() => {
-          this.$q.notify({
-            color: "green-10",
-            textColor: "white",
-            message: "copiat al porta-retalls",
-            position: "top",
-            multiLine: true,
-            timeout: 1000
-          })        })
-        .catch(() => {
-          // fail
-        })
-      },
-
-      exportar: function(){
-        const status = exportFile('auditorias.json', this.dades)
-
-        if (status === true) {
-          // browser allowed it
-        }
-        else {
-          // browser denied it
-          console.log('Error: ' + status)
-        }
-      },
-
-
-
-      importar: function(){
-        this.$store.dispatch("mAuditoria/actImportarAuditories", this.dadesImportacio)
-      },
-
-
-      substituirAuditoria: function() {
-
-		    try {
-	  			let obj = JSON.parse(this.dades)
-
-	  			this.$store.dispatch("mAuditoria/actSubstituirAuditoria", {
-	  				id_auditoria: obj.idAuditoria,
-	  				obj_auditoria: obj
-	  			})
-		    } catch(e) {
-		        alert(e); // error in the above string (in this case, yes)!
-		    }
-
-  		},
-
-
-
-  		dadesAmbNovesProps: function() {
-
-        // plantilles on hi poden haver noves propietats que no tinguin les auditories importades
-  			let localAuditoriaPlantilla = JSON.parse(JSON.stringify(this.$store.state.mAuditoria.auditoriaPlantilla))
-  			let localRackPlantilla = JSON.parse(JSON.stringify(this.$store.state.mAuditoria.rackPlantilla))
-
-        // audiotories en memòria
-        let localAuditories = JSON.parse(JSON.stringify(this.$store.state.mAuditoria.auditories))
-
-
-
-  			// Per cada auditoria, recorrem totes les propietats
-  			localAuditories.forEach( function(objAuditoria, index, array) {
-          console.log("--- CENTRE: " + objAuditoria.nomCentre )
-
-          // propietats no rack
-  				recorrerPropietatsObjecte( localAuditoriaPlantilla, objAuditoria )
-
-  				// per cada rack de cada auditoria recorrem totes les seves propietats
-  				let racksAuditoria = objAuditoria.instalacionsComunicacions.sala.racks
-  				racksAuditoria.forEach( function(objRack, index, array) {
-  					console.log("estic a les propietats del RACK")
-  					recorrerPropietatsObjecte( localRackPlantilla, objRack )
-
-  				})
-
-  			})
-
-        this.$store.dispatch("mAuditoria/actImportarAuditories", JSON.stringify(localAuditories))
-		  	//return localAuditories
-
-
-		    function recorrerPropietatsObjecte(objPlantilla, obj, arrPropsAnteriors = []) {
-
-
-		    	var self = this
-          let strPropietatsanteriors
-
-
-		      Object.keys(objPlantilla).forEach( function (propPlantilla, index) {
-
-          strPropietatsanteriors = (arrPropsAnteriors.length == 0) ? "" : "['" + arrPropsAnteriors.join("']['") + "']"
-
-            // if (propPlantilla == "NumAPsWifi") debugger
-            console.log ("\n--------------------------------------------------------\n")
-            console.log ("strPropietatsanteriors: " + strPropietatsanteriors)
-            console.log ("Propietat de l'auditoria PLANTILLA a examinar: " + propPlantilla.toUpperCase() + "\tvalor de la propietat: " + objPlantilla[propPlantilla])
-
-
-            // comprovació de que NO existeix la propietat de l'auditoria plantilla a la auditoria de torn
-            if (! eval("obj" + strPropietatsanteriors + ".hasOwnProperty('" + propPlantilla + "')") ) {
-
-              // si el valor de la propietat plantilla es un objecte
-      				if ( typeof objPlantilla[propPlantilla] == "object"  && objPlantilla[propPlantilla] != null){
-
-                  console.log("La propietat (valor OBJECTE) no existeix a la auditoria de TORN. Creació de la nova propietat " + strPropietatsanteriors + "['" + propPlantilla + "'] = {}")
-
-              		// Creacio de nova propietat a l'auditoria de TORN amb valor = objecte buit
-              		eval("obj" + strPropietatsanteriors + "['" + propPlantilla + "']  = {} ")
-
-
-                  /*
-  	            	self.$store.dispatch("mAuditoria/actAfegirPropietat", {
-  			  				objecte: "obj" + strPropietatsanteriors,
-  			  				porpietat: propPlantilla,
-  			  				valor: {}
-			  			    })
-                  */
-
-                // afegim la propietat plantilla a arrPropsAnteriors
-                arrPropsAnteriors.push(propPlantilla)
-
-                console.log("Busquem les propietats que tingui dit objecte per afegir-les")
-                // cridem a la funcio per a que comprovi les propietats de l'objecte (valor de la propietat plantilla )
-                recorrerPropietatsObjecte( objPlantilla[propPlantilla], obj, arrPropsAnteriors )
-
-                // quan ha acabat de comporovar les propietats, treiem la propietat de arrPropsAnteriors
-                arrPropsAnteriors.pop()
-
-              } else {
-
-                  // el valor de la propietat plantilla NO es un objecte
-
-                  console.log("La propietat (de valor NO OBJECTE) no existeix a la auditoria de TORN. Creació de la nova propietat " + strPropietatsanteriors + "['" + propPlantilla + "'] = NULL")
-
-
-                  // Creacio de nova propietat amb valor = NULL
-                  eval("obj" + strPropietatsanteriors + "['" + propPlantilla + "']  = null ")
-
-                  /*
-                  self.$store.dispatch("mAuditoria/actAfegirPropietat", {
-                  objecte: "obj" + strPropietatsanteriors,
-                  porpietat: propPlantilla,
-                  valor: null
-                  })
-                  */
-
-              }
-
-	  				} else {
-                console.log ("Aquesta propietat ja existeix a la auditoria de TORN.")
-
-                if ( typeof objPlantilla[propPlantilla] == "object" && objPlantilla[propPlantilla] != null ){
-                  console.log("Com que el valor de la propietat de l'auditoria PLANTILLA es un objecte, busquem per les propietats d'aquest")
-
-                  // afegim la propietat plantilla a arrPropsAnteriors
-                  arrPropsAnteriors.push(propPlantilla)
-
-                  // cridem a la funcio per a que comprovi les propietats de l'objecte (valor de la propietat plantilla )
-                  recorrerPropietatsObjecte( objPlantilla[propPlantilla], obj, arrPropsAnteriors )
-
-                  // quan ha acabat de comporovar les propietats, treiem la propietat de arrPropsAnteriors
-                  arrPropsAnteriors.pop()
-
-                } else {
-                  console.log("Com que el valor de la propietat de l'auditoria PLANTILLA es NO objecte, passem a la següent propietat")
-
-                  // si estem a la ultima propPlantilla, treiem la propietat de arrPropsAnteriors
-                  // if (Object.keys(objPlantilla).length - 1 == index ) arrPropsAnteriors.pop()
-              }
-            }
-
-	  			})
-	  		}
-
-	  	}
-
-
-  	},
-
-  	computed: {
-  		dades: function () {
-  			let varDades
-
-  			// if (this.novesPropietats) {
-  			// 	varDades = this.dadesAmbNovesProps().slice(0)
-  			// } else {
-  				varDades = this.$store.state.mAuditoria.auditories
-  			// }
-
-  			if ( this.index.length != 0 ) {
-  				varDades = varDades[parseInt(this.index)]
-  			}
-
-  			if (this.esJSONstringify) varDades = JSON.stringify(varDades)
-
-  			return varDades
-  		},
-
-
-  	}
+	created () {
+		// Si s'entra directament a aquesta pantalla, primer es carreguen les auditories de l'app:
+		// si no, en afegir-hi les importades i desar, es perdrien les del servidor.
+		carregarAuditories(this).then(() => { this.auditoriesCarregades = true })
+	},
+
+	computed: {
+		auditoriesApp () {
+			return this.$store.state.mAuditoria.auditories
+		}
+	},
+
+	methods: {
+		reiniciar () {
+			this.error = ""
+			this.auditoriesLlegides = null
+			this.campsAfegits = 0
+		},
+
+		llegirFitxer (fitxer) {
+			this.reiniciar()
+			if (!fitxer) return
+
+			const lector = new FileReader()
+			lector.onload = () => this.processarText(lector.result, "«" + fitxer.name + "»")
+			lector.onerror = () => { this.error = "No se ha podido leer el fichero." }
+			lector.readAsText(fitxer, "utf-8")
+		},
+
+		// Llegeix el JSON (llista d'auditories o una sola) i el completa amb els camps nous de la plantilla
+		processarText (text, origen) {
+			this.reiniciar()
+
+			let dades
+			try {
+				dades = JSON.parse(text)
+			} catch (e) {
+				this.error = "El contenido no es un JSON válido: " + e.message
+				return
+			}
+
+			// Fitxer de totes les auditories (llista) o d'una sola (objecte)
+			const llista = Array.isArray(dades) ? dades : [dades]
+			const semblaAuditoria = (a) => esObjectePla(a) && (a.dadesCentre || a.instalacionsComunicacions || a.nomCentre !== undefined)
+			if (llista.length === 0 || !llista.every(semblaAuditoria)) {
+				this.error = "El fichero no contiene auditorías exportadas desde esta app."
+				return
+			}
+
+			const plantillaAuditoria = this.$store.state.mAuditoria.auditoriaPlantilla
+			const plantillaRack = this.$store.state.mAuditoria.rackPlantilla
+			let afegits = 0
+			llista.forEach((auditoria) => {
+				afegits += completarAuditoria(auditoria, plantillaAuditoria, plantillaRack)
+			})
+
+			this.origen = origen
+			this.campsAfegits = afegits
+			this.auditoriesLlegides = llista
+		},
+
+		etiqueta (auditoria) {
+			const dades = auditoria.dadesCentre || {}
+			const nomCentre = dades.nomCentre || auditoria.nomCentre || "(sin nombre)"
+			const data = dades.data || auditoria.data
+			return nomCentre + (data ? "  —  " + data : "")
+		},
+
+		// Pregunta si s'afegeixen a les existents o si les substitueixen totes
+		preguntarMode () {
+			const n = this.auditoriesLlegides.length
+			const actuals = this.auditoriesApp.length
+
+			this.$q.dialog({
+				title: n === 1 ? "Importar 1 auditoría" : "Importar " + n + " auditorías",
+				message: "Ahora hay " + actuals + (actuals === 1 ? " auditoría" : " auditorías") + " en la app. ¿Qué quieres hacer?",
+				options: {
+					type: "radio",
+					model: "afegir",
+					items: [
+						{ label: "Añadirlas a las auditorías existentes", value: "afegir" },
+						{ label: "Sustituir TODAS las auditorías de la app", value: "substituir", color: "red-9" }
+					]
+				},
+				cancel: true,
+				persistent: true
+			}).onOk((mode) => {
+				if (mode !== "substituir" || actuals === 0) return this.ferImportacio(mode)
+
+				// Substituir: segona confirmacio
+				this.$q.dialog({
+					title: "Sustituir todas las auditorías",
+					message: "Se eliminarán las " + actuals + " auditorías actuales de la app y se sustituirán por las " + n + " del fichero. ¿Continuar?",
+					ok: { label: "Sustituir", color: "red-9" },
+					cancel: true,
+					persistent: true
+				}).onOk(() => this.ferImportacio(mode))
+			})
+		},
+
+		ferImportacio (mode) {
+			this.important = true
+			const auditories = JSON.parse(JSON.stringify(this.auditoriesLlegides))
+			let copies = 0
+
+			if (mode === "afegir") {
+				// Si una auditoria ja existeix a l'app (mateix uid), s'afegeix com a copia amb un uid nou
+				// (si no, compartirien les fotos i eliminar-ne una mouria les de totes dues)
+				const uidsExistents = {}
+				this.auditoriesApp.forEach((a) => { if (a.uidAuditoria) uidsExistents[a.uidAuditoria] = true })
+				auditories.forEach((a) => {
+					if (a.uidAuditoria && uidsExistents[a.uidAuditoria]) {
+						delete a.uidAuditoria // la mutacio n'hi assigna un de nou
+						copies++
+					}
+				})
+				this.$store.dispatch("mAuditoria/actAfegirAuditories", auditories)
+			} else {
+				this.$store.dispatch("mAuditoria/actImportarAuditories", JSON.stringify(auditories))
+			}
+
+			// Es desa de seguida al servidor i a localStorage
+			desarAuditories(this, { silenci: true }).then(() => {
+				this.important = false
+				let missatge = (auditories.length === 1 ? "Importada 1 auditoría" : "Importadas " + auditories.length + " auditorías") +
+					(mode === "afegir" ? " (añadidas a las existentes)." : " (sustituyendo todas las anteriores).")
+				if (this.campsAfegits > 0) missatge += " Se han completado " + this.campsAfegits + " campos nuevos."
+				if (copies === 1) missatge += " 1 ya existía en la app: se ha añadido como copia, sin sus fotos."
+				if (copies > 1) missatge += " " + copies + " ya existían en la app: se han añadido como copias, sin sus fotos."
+
+				this.$q.notify({
+					color: "green-8",
+					textColor: "white",
+					message: missatge,
+					position: "top",
+					multiLine: true,
+					timeout: 5000
+				})
+				this.$router.push({ path: "/" })
+			})
+		}
+	}
 }
 </script>

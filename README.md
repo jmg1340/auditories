@@ -75,13 +75,36 @@ Pantalla inicial. Carrega les auditories del servidor (`GET /api/auditories`). S
 
 | Opció | Ruta | Què fa |
 | --- | --- | --- |
-| Importar | `/importar` | Enganxar el JSON d'un fitxer exportat i carregar-lo. Afegeix a les auditories antigues les propietats noves de la plantilla actual. |
-| Exportar | `/exportar` | Mostra el JSON (de totes les auditories o d'una sola) per copiar-lo. |
+| Importar | `/importar` | Seleccionar un fitxer `.json` exportat (de totes les auditories o d'una sola), completar-lo amb els camps nous de la plantilla i **afegir** les auditories a les existents o **substituir-les** totes (vegeu [Importar](#importar)). |
+| Exportar | `/exportar` | Mostra, copia o desa en un fitxer el JSON de totes les auditories o d'una sola (vegeu [Exportar](#exportar)). |
 | Apunts | `/apunts` | Notes generals per a l'auditor. |
 | Substituir auditoria | `/carregarAuditoria` | Reemplaça l'objecte d'una auditoria pel JSON enganxat. |
 | Proves | `/proves` | Pàgina de proves (desenvolupament). |
 
-> Importar només modifica les dades en memòria. Després cal **desar** (icona de disquet) perquè quedin al servidor i a `localStorage`.
+
+#### Exportar
+
+El desplegable «Seleccionar auditoría» mostra cada auditoria amb el **nom del centre i la data** (p. ex. «BARCELONA CENTRO — 2026/11/20»). El que s'exporta depèn del que s'hi triï:
+
+| Selecció | «Mostrar datos pelados» / «COPIAR» | Botó «EXPORTAR» |
+| --- | --- | --- |
+| *todas las auditorias* (o res) | Totes les auditories (llista JSON) | `auditorias.json` amb totes les auditories |
+| Una auditoria | Només aquella auditoria (objecte JSON) | `auditoria_<centre>_<data>.json` amb només aquella auditoria (sense accents ni espais al nom) |
+
+El text del botó indica en cada moment quin fitxer es desarà.
+
+Per a còpies de seguretat completes, exporteu amb *todas las auditorias*. Els dos tipus de fitxer es poden tornar a carregar amb [Importar](#importar).
+
+#### Importar
+
+1. **Seleccionar el fitxer** `.json` exportat. Pot ser el de totes les auditories (`auditorias.json`) o el d'una sola (`auditoria_<centre>_<data>.json`). També es pot enganxar el contingut a l'apartat plegable «...o pega el contenido del fichero».
+2. **Revisar** les auditories que conté (centre i data). Si a la plantilla actual hi ha **camps nous** que no són al fitxer, s'hi afegeixen automàticament amb el valor per defecte de la plantilla (també als racks), i la pantalla diu quants n'ha afegit. Els valors que ja hi havia no es toquen.
+3. **Importar.** L'app pregunta què fer:
+   - **Añadirlas a las auditorías existentes**: les auditories del fitxer s'afegeixen a les de l'app. Si alguna ja hi era (mateix `uidAuditoria`), s'afegeix com a **còpia** amb un identificador nou i sense les seves fotos, perquè no es barregin amb les de l'original.
+   - **Sustituir TODAS las auditorías de la app**: es demana una segona confirmació. Les auditories actuals es reemplacen per les del fitxer. Les seves fotos es queden al servidor, però sense cap auditoria associada.
+4. Les dades es **desen automàticament** al servidor i a `localStorage`, sense prémer Guardar, i l'app torna a la llista d'auditories. Si cal desfer una substitució, la versió anterior és a `dades/auditories.bak.json` del portàtil.
+
+> Abans d'importar, la pantalla carrega les auditories de l'app (del servidor) si encara no s'havien carregat. Així, en afegir-n'hi de noves, no es perden les que ja hi havia.
 
 ### Edició d'una auditoria (`/auditoria/...`)
 
@@ -112,6 +135,8 @@ src/
 ├── boot/axios.js                  # registra $axios (crides a /api/auditories del servidor)
 ├── boot/cuaFotos.js               # $cuaFotos: cua d'enviament de fotos en segon pla (IndexedDB + reintents)
 ├── js/desarAuditories.js          # desa al servidor i a localStorage (botó Guardar)
+├── js/carregarAuditories.js       # carrega les auditories del servidor (o de localStorage) un cop per sessió
+├── js/completarAuditoria.js       # afegeix a una auditoria importada els camps nous de la plantilla
 ├── js/reduirImatge.js             # redueix les fotos abans d'enviar-les
 ├── components/fotos.vue           # botó de càmera, miniatures i visor de fotos d'una pregunta/apartat
 ├── components/cuaFotos.vue        # indicador «N fotos pendents» de la barra superior
@@ -162,7 +187,7 @@ Els components `input*` reben `arrCamps`, que és la ruta de la propietat com a 
 3. Si ha de sortir al PDF, pinteu-la al `paginaXX.js` de la pàgina adequada.
 4. Si ha de generar frases a l'informe, afegiu la regla a `_informeFrases.js`. Si té ajuda, afegiu-la a `_biblia.js`.
 
-Les auditories desades abans del canvi es poden posar al dia amb **Exportar → Importar**: la importació completa les propietats que falten a partir de la plantilla.
+Les auditories desades abans del canvi es poden posar al dia amb **Exportar (todas las auditorias) → Importar (Sustituir TODAS)**: la importació completa les propietats que falten a partir de la plantilla ([src/js/completarAuditoria.js](src/js/completarAuditoria.js)).
 
 ### Generació del PDF (v.14)
 
@@ -170,7 +195,7 @@ Les auditories desades abans del canvi es poden posar al dia amb **Exportar → 
 
 ### Persistència
 
-Quan es prem **Guardar**, les dades es desen al servidor del portàtil (`dades/auditories.json`, que no va al repositori) i també a `localStorage` com a còpia local. En obrir l'app, es carreguen del servidor, i si no respon, de `localStorage`. Vegeu [Dades compartides](#dades-compartides-portàtil-i-mòbil) i [servidor/README.md](servidor/README.md). Per fer còpies de seguretat o passar dades a un equip fora de la xarxa, feu servir **Exportar** i **Importar**.
+Quan es prem **Guardar**, les dades es desen al servidor del portàtil (`dades/auditories.json`, que no va al repositori) i també a `localStorage` com a còpia local. En obrir l'app, es carreguen del servidor, i si no respon, de `localStorage`. Vegeu [Dades compartides](#dades-compartides-portàtil-i-mòbil) i [servidor/README.md](servidor/README.md). Per fer còpies de seguretat o passar dades a un equip fora de la xarxa, feu servir **Exportar** (amb *todas las auditorias*) i **Importar**.
 
 ## Notes
 
