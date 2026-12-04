@@ -9,7 +9,7 @@
         <!-- FIRMA BIOMETRICA -->
 
         <q-card class="col-sm-6 col q-mb-md">
-          <cmp_Titol2 titol="FIRMA BIOMÉTRICA" />
+          <cmp_Titol2 titol="FIRMA BIOMÉTRICA" fotos="apartat__firmaBiometrica" />
 
           <q-btn
             dense
@@ -152,7 +152,7 @@
         <!-- GESTION DE TURNOS -->
 
         <q-card class="col-sm-6 col q-mb-md">
-          <cmp_Titol2 titol="GESTION DE TURNOS" />
+          <cmp_Titol2 titol="GESTION DE TURNOS" fotos="apartat__gestioTorns" />
 					<q-card-section>
 						
 						<cmp_inputSiNo

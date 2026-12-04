@@ -8,8 +8,9 @@
 				
 				<!-- <div class="col text-h5 text-white bg-red-10 q-pa-md q-mb-md"></div> -->
 				<cmp_Titol1 
-					titol="Area de trabajo (Puestos de trabajo)" 
-					help="area trabajo"/>
+					titol="Area de trabajo (Puestos de trabajo)"
+					help="area trabajo"
+					fotos="apartat__llocsTreball"/>
 
 				<!-- <q-btn
 					dense

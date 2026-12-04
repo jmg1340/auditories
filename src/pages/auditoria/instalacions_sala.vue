@@ -60,7 +60,7 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Accesibilidad sala" info=""/>
+					<cmp_Titol2 titol="Accesibilidad sala" info="" fotos="apartat__sala__accessibilitat"/>
 
 					<q-card-section>
 						<cmp_inputSiNoObsrv
@@ -102,7 +102,7 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="WAN proveedor externo" />
+					<cmp_Titol2 titol="WAN proveedor externo" fotos="apartat__sala__WAN" />
 
 					<q-btn
 						dense
@@ -242,7 +242,7 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="SAI" />
+					<cmp_Titol2 titol="SAI" fotos="apartat__sala__SAI" />
 
 					<q-btn
 						dense
@@ -484,6 +484,7 @@
 						/>
 
 						<cmp_inputSiNoObsrv
+							fotos
 							etiqueta="CLIMATIZACIÓN SALA ?"
 							arrCamps="['instalacionsComunicacions', 'sala', 'climatitzacio', 'existeix']"
 							arrCampsDos="['instalacionsComunicacions', 'sala', 'climatitzacio', 'observacions']"
@@ -502,6 +503,7 @@
 						/>
 
 						<cmp_inputSiNoObsrv
+							fotos
 							etiqueta="ELEMENTOS DE BAJA INVENTARIO ?"
 							arrCamps="['instalacionsComunicacions', 'sala', 'elementsBaixaInventari', 'existeix']"
 							arrCampsDos="['instalacionsComunicacions', 'sala', 'elementsBaixaInventari', 'observacions']"

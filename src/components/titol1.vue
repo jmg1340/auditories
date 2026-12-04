@@ -17,8 +17,9 @@
 			
 			{{ titol }}
 
-
-
+			<!-- Fotos de l'apartat (nomes si te l'atribut fotos="clau") -->
+			<cmp_fotos v-if="fotos" nomesBoto :clau="fotos" colorBoto="white" />
+			<cmp_fotos v-if="fotos" nomesMiniatures :clau="fotos" class="text-left" />
 
 		<q-dialog v-model="alertaHelp">
 			<cmp_frasesHelp  :arrFrases="arrFrases" />
@@ -39,14 +40,16 @@
 
 <script>
 import cmp_frasesHelp from "../components/frasesHelp"
+import cmp_fotos from "../components/fotos"
 import {frasesHelp} from "../statics/js/_biblia.js"
 
 export default {
 	name: 'PageIndex',
 
-	components: { cmp_frasesHelp },
+	components: { cmp_frasesHelp, cmp_fotos },
 
-	props: ['titol', 'help'],
+	// fotos: clau de les fotos de l'apartat (p. ex. fotos="apartat__llocsTreball")
+	props: ['titol', 'help', 'fotos'],
 
 	created () {
 	},

@@ -12,7 +12,7 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Destruccion de documentos" />
+					<cmp_Titol2 titol="Destruccion de documentos" fotos="apartat__seguretat__destruccioDocuments" />
 
 					<q-btn
 						dense
@@ -65,7 +65,7 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Orientación pantallas" />
+					<cmp_Titol2 titol="Orientación pantallas" fotos="apartat__seguretat__orientacioPantalles" />
 					
 					<q-btn
 						dense
@@ -120,7 +120,7 @@
 						/>
 
 						<cmp_inputSiNoObsrv
-							etiqueta="DOCUMENTO REGISTRO LLAVES ?"
+							fotos etiqueta="DOCUMENTO REGISTRO LLAVES ?"
 							arrCamps="['seguretatInformacio', 'accesAlCentre', 'personalIntern', 'documentRegistreClaus', 'existeix']"
 							arrCampsDos="['seguretatInformacio', 'accesAlCentre', 'personalIntern', 'documentRegistreClaus', 'observacions']"
 						/>
@@ -222,7 +222,7 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Carteleria LOPD" />
+					<cmp_Titol2 titol="Carteleria LOPD" fotos="apartat__seguretat__cartelleriaLOPD" />
 					<q-btn
 						dense
 						noCaps
@@ -254,7 +254,7 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Mesas limpias" />
+					<cmp_Titol2 titol="Mesas limpias" fotos="apartat__seguretat__mesesNetes" />
 					<q-btn
 						dense
 						noCaps
@@ -298,7 +298,7 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Videovigilancia" />
+					<cmp_Titol2 titol="Videovigilancia" fotos="apartat__seguretat__videovigilancia" />
 					<q-btn
 						dense
 						noCaps
@@ -345,7 +345,7 @@
 						/>
 
 						<cmp_inputSiNoObsrv
-							etiqueta="EVIDENCIA?"
+							fotos etiqueta="EVIDENCIA?"
 							arrCamps="['seguretatInformacio', 'videovigilancia', 'gestioExterna', 'evidencia']"
 							arrCampsDos="['seguretatInformacio', 'videovigilancia', 'gestioExterna', 'observacionsEvidencia']"
 							help="videovigilancia evidencia"
@@ -385,28 +385,28 @@
 					<q-card-section>
 
 						<cmp_inputSiNoObsrv
-							etiqueta="EXISTENCIA DE SOPORTES FISICOS (BACKUP) ?"
+							fotos etiqueta="EXISTENCIA DE SOPORTES FISICOS (BACKUP) ?"
 							arrCamps="['seguretatInformacio', 'suportsFisics', 'existeix']"
 							arrCampsDos="['seguretatInformacio', 'suportsFisics', 'observacions']"
 							help="gestion activos - soportes fisicos"
 						/>
 
 						<cmp_inputSiNoObsrv
-							etiqueta="CUSTODIA DOCUMENTACIÓN SENSIBLE ?"
+							fotos etiqueta="CUSTODIA DOCUMENTACIÓN SENSIBLE ?"
 							arrCamps="['seguretatInformacio', 'documentacioSensible', 'existeix']"
 							arrCampsDos="['seguretatInformacio', 'documentacioSensible', 'observacions']"
 							help="gestion activos - documentacion sensible"
 						/>
 
 						<cmp_inputSiNoObsrv
-							etiqueta="EXPEDIENTES GRAVES ?"
+							fotos etiqueta="EXPEDIENTES GRAVES ?"
 							arrCamps="['seguretatInformacio', 'expedientsGreus', 'existeix']"
 							arrCampsDos="['seguretatInformacio', 'expedientsGreus', 'observacions']"
 							help="gestion activos - expedientes graves"
 						/>
 
 						<cmp_inputSiNoObsrv
-							etiqueta="MATERIAL BAJA INVENTARIO ?"
+							fotos etiqueta="MATERIAL BAJA INVENTARIO ?"
 							arrCamps="['seguretatInformacio', 'materialBaixaInventari', 'existeix']"
 							arrCampsDos="['seguretatInformacio', 'materialBaixaInventari', 'observacions']"
 							help="gestion activos - material baja inventario"
@@ -435,13 +435,13 @@
 					<q-card-section>
 
 						<cmp_inputSiNoObsrv
-							etiqueta="GADA. Plan Continuidad Negocio?"
+							fotos etiqueta="GADA. Plan Continuidad Negocio?"
 							arrCamps="['seguretatInformacio', 'GADAplanContinuidadNegocio', 'existeix']"
 							arrCampsDos="['seguretatInformacio', 'GADAplanContinuidadNegocio', 'observacions']"
 							help="GADA_PCN"
 						/>
 						<cmp_inputSiNoObsrv
-							etiqueta="GADA. Dependencias asociadas?"
+							fotos etiqueta="GADA. Dependencias asociadas?"
 							arrCamps="['seguretatInformacio', 'GADAcentresAlternatius', 'existeix']"
 							arrCampsDos="['seguretatInformacio', 'GADAcentresAlternatius', 'observacions']"
 							help="GADA_CentrosAsociados"

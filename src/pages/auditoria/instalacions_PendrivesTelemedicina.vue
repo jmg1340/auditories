@@ -12,7 +12,7 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 				
-					<cmp_Titol2 titol="Telemedicina" />
+					<cmp_Titol2 titol="Telemedicina" fotos="apartat__telemedicina" />
 					<q-btn
 						dense
 						noCaps

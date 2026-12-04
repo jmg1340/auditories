@@ -1,12 +1,16 @@
 import Vue from 'vue'
+import { nouUidAuditoria, assegurarUids } from './uid'
 
 export function mutCarregarAuditories ( state, arrAuditories ) {
+	assegurarUids(arrAuditories)
 	state.auditories = arrAuditories
 	state.carregarAuditories = false
 }
 
 export function mutImportarAuditories ( state, dadesImportacioAuditories ) {
-	state.auditories = JSON.parse(dadesImportacioAuditories)
+	const arrAuditories = JSON.parse(dadesImportacioAuditories)
+	assegurarUids(arrAuditories)
+	state.auditories = arrAuditories
 }
 
 
@@ -20,6 +24,11 @@ export function mutAfegirPropietat ( state, payload ) {
 }
 
 export function mutSubstituirAuditoria ( state, payload ) {
+	// Es conserva l'uid de l'auditoria substituida (per no perdre l'associacio amb les seves fotos)
+	if ( !payload.objAuditoria.uidAuditoria ) {
+		const anterior = state.auditories[payload.index]
+		payload.objAuditoria.uidAuditoria = (anterior && anterior.uidAuditoria) || nouUidAuditoria()
+	}
 	state.auditories[payload.index] = payload.objAuditoria
 }
 
@@ -45,7 +54,9 @@ export function mutNovaAuditoria ( state ) {
 	}
  */
 	// afegim nou objecte auditoria a la matriu auditories (fent copia de "auditoriaPlantilla")
-	state.auditories.push( JSON.parse(JSON.stringify(state.auditoriaPlantilla)) )
+	const novaAuditoria = JSON.parse(JSON.stringify(state.auditoriaPlantilla))
+	novaAuditoria.uidAuditoria = nouUidAuditoria()
+	state.auditories.push( novaAuditoria )
 
 	// seleccio com a auditoria "activa"
 	state.indexArrAuditories = state.auditories.length - 1

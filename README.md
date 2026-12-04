@@ -44,6 +44,29 @@ Compte:
 - Feu servir l'app sempre pel port 3003, també al portàtil. El `localStorage` de `quasar dev` (port 8080) és un altre, tot i que el proxy de `quasar.conf.js` també envia `/api` al servidor.
 - Abans de canviar de dispositiu, premeu **Guardar** al que esteu fent servir i recarregueu la pàgina a l'altre. Guanya l'últim que desa, i la versió anterior queda a `dades/auditories.bak.json`.
 
+## Fotos de preguntes i apartats
+
+Algunes preguntes i apartats tenen una icona de càmera. En prémer-la, es pot **fer una foto** o **triar-ne de la galeria o d'una carpeta**. Les fotos:
+
+- es desen al portàtil a `dades/fotos/<uidAuditoria>/<clau>/`, i la carpeta és l'associació amb la pregunta;
+- s'envien **en segon pla**, amb reintents automàtics, i es poden cancel·lar;
+- no necessiten el botó Guardar.
+
+Preguntes i apartats marcats:
+
+- **Instal. 1:**
+  - apartats: Accesibilidad sala, WAN proveedor externo, cada Rack (nº 1-3) i SAI;
+  - preguntes: «Climatización sala?» i «Elementos de baja inventario?».
+- **Instal. 2:**
+  - apartats: LAN Equipos, APs Wifi, Cobertura WIFI (mediciones), Telemedicina, Area de trabajo (Puestos de trabajo), Firma biométrica i Gestión de turnos;
+  - pregunta: «Cartelería wifi?».
+- **CU:** Medios audiovisuales i Teléfono de supervivencia.
+- **Seguridad:**
+  - apartats: Destrucción de documentos, Orientación pantallas, Cartelería LOPD, Mesas limpias i Videovigilancia;
+  - preguntes: «Documento registro llaves?», «Evidencia?», «Existencia de soportes físicos?», «Custodia documentación sensible?», «Expedientes graves?», «Material baja inventario?», «GADA. Plan Continuidad Negocio?» i «GADA. Dependencias asociadas?».
+
+Detalls (funcionament, API i com marcar-ne de noves): [servidor/README.md](servidor/README.md#fotos-de-preguntes-i-apartats).
+
 ## Ús de l'aplicació
 
 ### Llistat d'auditories (`/`)
@@ -87,6 +110,11 @@ El menú lateral també ofereix:
 src/
 ├── App.vue, index.template.html   # index.template.html carrega scripts globals (pdfmake, pdfkit, pàgines checklist)
 ├── boot/axios.js                  # registra $axios (crides a /api/auditories del servidor)
+├── boot/cuaFotos.js               # $cuaFotos: cua d'enviament de fotos en segon pla (IndexedDB + reintents)
+├── js/desarAuditories.js          # desa al servidor i a localStorage (botó Guardar)
+├── js/reduirImatge.js             # redueix les fotos abans d'enviar-les
+├── components/fotos.vue           # botó de càmera, miniatures i visor de fotos d'una pregunta/apartat
+├── components/cuaFotos.vue        # indicador «N fotos pendents» de la barra superior
 ├── router/routes.js               # rutes (vegeu les taules anteriors)
 ├── layouts/
 │   ├── MyLayout.vue               # layout general (llistat, importar, exportar...)

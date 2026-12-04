@@ -69,6 +69,8 @@
 </style>
 
 <script>
+import { desarAuditories } from "../js/desarAuditories"
+
 export default {
 	name: 'PageIndex',
 
@@ -142,11 +144,20 @@ export default {
   		loadAuditories: function() {
   			// console.log("keyArrAuditories: " + this.$q.localStorage.getItem("keyArrAuditories"))
 
+  			// Carrega les auditories al store. Retorna quantes no tenien uidAuditoria
+  			// (la mutacio n'hi assigna un de nou, que cal desar perque tots els dispositius el comparteixin)
+  			const carregar = (dades) => {
+  				const senseUid = dades.filter( (a) => a && !a.uidAuditoria ).length
+  				this.$store.dispatch("mAuditoria/actCarregarAuditories", dades)
+  				return senseUid
+  			}
+
   			// Carrega del localStorage (copia local), si n'hi ha
   			const carregarDeLocal = () => {
 	  			if ( this.$q.localStorage.has("keyArrAuditories") ) {
-	  				this.$store.dispatch("mAuditoria/actCarregarAuditories", this.$q.localStorage.getItem("keyArrAuditories"))
+	  				return carregar(this.$q.localStorage.getItem("keyArrAuditories"))
 	  			}
+	  			return 0
   			}
 
   			if ( !this.carregarAuditories ) return Promise.reject()
@@ -157,11 +168,12 @@ export default {
   					const dades = resposta.data
   					// Si respon un altre servidor (p. ex. `serve` retorna HTML), no son dades
   					if ( !Array.isArray(dades) ) throw new Error("Resposta inesperada del servidor")
-  					if ( dades.length > 0 ) {
-  						this.$store.dispatch("mAuditoria/actCarregarAuditories", dades)
-  					} else {
-  						// Servidor buit (primera vegada): es fan servir les dades locals
-  						carregarDeLocal()
+  					// Si el servidor es buit (primera vegada), es fan servir les dades locals
+  					const senseUid = (dades.length > 0) ? carregar(dades) : carregarDeLocal()
+  					// Es desen de seguida els identificadors nous (o les dades locals, si el servidor era buit)
+  					if ( senseUid > 0 ) {
+  						console.log("Assignats " + senseUid + " uidAuditoria nous: es desen al servidor")
+  						return desarAuditories(this, { silenci: true })
   					}
   				})
   				.catch( (e) => {
@@ -194,6 +206,9 @@ export default {
 	        cancel: true,
 	        persistent: true
 	      }).onOk(() => {
+	        // Les fotos de l'auditoria es mouen a dades/fotos_eliminades/ del servidor (no s'esborren)
+	        // i es descarten les que encara estaven pendents d'enviar
+	        if ( row.uidAuditoria ) this.$cuaFotos.eliminarAuditoria(row.uidAuditoria)
 	        this.$store.dispatch("mAuditoria/actEliminarAuditoria", row.idAuditoria)
 	      }).onCancel(() => {
 	        console.log('>>>> Cancel')

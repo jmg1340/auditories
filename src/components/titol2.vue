@@ -16,6 +16,9 @@
 			
 			{{ titol }}
 
+			<!-- Fotos de l'apartat (nomes si te l'atribut fotos="clau") -->
+			<cmp_fotos v-if="fotos" nomesBoto :clau="fotos" colorBoto="white" />
+
 			<span v-if="titol=='RACKS'" class="text-right">
 						 [ {{ numRacks }} / 3 ]
 		        <q-btn
@@ -41,7 +44,7 @@
 
 			</span>
 
-
+			<cmp_fotos v-if="fotos" nomesMiniatures :clau="fotos" />
 
 			<q-dialog v-model="alertaHelp">
 				<cmp_frasesHelp  :arrFrases="arrFrases" />
@@ -60,14 +63,16 @@
 
 <script>
 import cmp_frasesHelp from "../components/frasesHelp"
+import cmp_fotos from "../components/fotos"
 import {frasesHelp} from "../statics/js/_biblia.js"
 
 export default {
 	name: 'PageIndex',
 
-	components: { cmp_frasesHelp },
+	components: { cmp_frasesHelp, cmp_fotos },
 
-	props: ['titol', 'help'],
+	// fotos: clau de les fotos de l'apartat (p. ex. fotos="apartat__sala__SAI")
+	props: ['titol', 'help', 'fotos'],
 
 	created () {
 	},

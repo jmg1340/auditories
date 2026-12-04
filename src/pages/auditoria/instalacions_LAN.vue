@@ -7,7 +7,7 @@
         <!-- EQUIPOS -->
 
         <q-card class="col-sm-6 col q-mb-md">
-          <cmp_Titol2 titol="Equipos" />
+          <cmp_Titol2 titol="Equipos" fotos="apartat__LAN__equips" />
 
           <q-card-section>
             <cmp_inputOpcionsMultipleResposta
@@ -131,7 +131,7 @@
         <!-- WIFI AP -->
 
         <q-card class="col-sm-6 col q-mb-md">
-          <cmp_Titol2 titol="APs Wifi" />
+          <cmp_Titol2 titol="APs Wifi" fotos="apartat__LAN__APsWifi" />
 
           <q-btn
             dense
@@ -219,6 +219,7 @@
             /> -->
 
             <cmp_inputSiNoObsrv
+              fotos
               etiqueta="CARTELERIA WIFI ?"
               arrCamps="['instalacionsComunicacions', 'LAN', 'wifiAPs', 'carteleriaWifi', 'existeix']"
               arrCampsDos="['instalacionsComunicacions', 'LAN', 'wifiAPs', 'carteleriaWifi', 'observacions']"
@@ -236,6 +237,7 @@
 				<q-card class="col-sm-6 col q-mb-md">
 					<cmp_Titol2 
 						titol="Cobertura WIFI (mediciones)"
+						fotos="apartat__LAN__coberturaWifi"
 						help="LAN cobertura wifi" />
 						
 					<q-card-section>

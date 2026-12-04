@@ -76,6 +76,48 @@ Compte:
 - Quan hi hagi canvis a l'app: `npx quasar build`. No cal reiniciar PM2.
 - Abans de canviar de dispositiu: **Guardar** al que s'està fent servir i **recarregar la pàgina** a l'altre.
 
+## Fotos de preguntes i apartats
+Branca `fotos-preguntes`. Algunes preguntes i apartats tenen una icona de càmera. En prémer-la, es pot **fer una foto** o **triar-ne de la galeria o d'una carpeta** (se'n poden triar diverses alhora).
+
+**On es desen.** Al portàtil:
+```
+dades/fotos/<uidAuditoria>/<clau>/<timestamp>_<aleatori>.jpg
+```
+La ruta de carpetes **és** l'associació amb la pregunta. La foto **no** es desa a l'objecte auditoria ni al `localStorage`.
+- `uidAuditoria`: identificador estable de cada auditoria. Es genera un sol cop (en crear, importar o carregar una auditoria que no en té) i es desa amb les dades. **No** es fa servir `idAuditoria`, que és la posició a la llista i canvia quan se n'elimina una.
+- `clau`:
+  - **Preguntes:** la ruta `arrCamps` unida amb `__`, p. ex. `seguretatInformacio__suportsFisics__existeix`.
+  - **Apartats:** `apartat__...`, p. ex. `apartat__sala__SAI`.
+  - **Racks:** `rack<N>__apartat__rack`.
+
+**Enviament en segon pla** ([src/boot/cuaFotos.js](../src/boot/cuaFotos.js)):
+- **Reducció:** cada foto es redueix al mòbil (màxim 1600 px, JPEG, uns 300 KB) i es desa a la base de dades del navegador (IndexedDB). Després s'envia al servidor.
+- **No bloqueja l'app:** es pot continuar treballant mentre s'envien.
+- **Si falla un enviament:** es reintenta sol (5 s, 15 s, 30 s i després cada minut), i també quan torna la connexió o quan es torna a l'app. Les fotos pendents no es perden encara que es recarregui la pàgina.
+- **Estat de cada foto:**
+  - a la miniatura: spinner = a la cua o enviant-se; núvol taronja = no s'ha pogut enviar;
+  - a la barra superior: «N fotos», amb **Reintentar ara** i **Cancel·lar totes**;
+  - en tocar una miniatura: veure-la en gran, **Reintentar**, **Cancel·lar enviament** o **Eliminar**, segons si ja s'ha enviat.
+- **Sense duplicats:** el mòbil genera el nom de la foto, i si un reenviament arriba dues vegades, el servidor sobreescriu el mateix fitxer.
+- **No cal prémer Guardar** per a les fotos: es desen en el moment de fer-les.
+
+**Eliminar una auditoria:** les seves fotos **no s'esborren**, sinó que es mouen a `dades/fotos_eliminades/<uid>_<moment>/`. Es poden recuperar movent la carpeta de nou a `dades/fotos/`. Recordeu prémer **Guardar** després d'eliminar una auditoria, com fins ara.
+
+**API del servidor:**
+| Petició | Què fa |
+|---|---|
+| `GET /api/fotos?auditoria=U` | Llista `{ clau: [noms] }` |
+| `POST /api/fotos?auditoria=U&clau=K&nom=N` (cos JPEG) | Desa una foto (màxim 15 MB) |
+| `DELETE /api/fotos?auditoria=U&clau=K&nom=N` | Esborra una foto |
+| `DELETE /api/fotos?auditoria=U` | Mou totes les fotos de l'auditoria a `fotos_eliminades/` |
+| `GET /fotos/U/K/N` | Serveix la imatge |
+
+Els noms es validen (`[A-Za-z0-9_-]`, i `.jpg` per al nom), i el servidor només accepta JPEG.
+
+**Marcar una pregunta o un apartat nou:**
+- **Pregunta** (`cmp_inputSiNoObsrv`): afegir l'atribut `fotos`, p. ex. `<cmp_inputSiNoObsrv fotos etiqueta="..." arrCamps="[...]" ... />`.
+- **Apartat** (`cmp_Titol2` o `cmp_Titol1`): afegir `fotos="apartat__<nom>"`. La clau ha de ser única i no s'ha de canviar mai després, perquè les fotos ja fetes hi van associades.
+
 ## Limitacions
 - El portàtil ha d'estar encès, amb PM2 en marxa i a la mateixa wifi que el mòbil.
 - Guanya l'últim que desa. Si s'edita alhora als dos dispositius, es perden els canvis del primer que desa. La còpia `dades/auditories.bak.json` permet recuperar la versió anterior.

@@ -6,7 +6,8 @@ module.exports = function (ctx) {
     // app boot file (/src/boot)
     // --> boot files are part of "main.js"
     boot: [
-      'axios'
+      'axios',
+      'cuaFotos' // cua d'enviament de fotos en segon pla (src/boot/cuaFotos.js)
     ],
 
     css: [
@@ -65,7 +66,10 @@ module.exports = function (ctx) {
         'QExpansionItem',
         'QDialog',
         'QSelect',
-        'QAvatar'    
+        'QAvatar',
+        'QBadge',
+        'QMenu',
+        'QSpinner'
       ],
 
       directives: [
@@ -100,7 +104,8 @@ module.exports = function (ctx) {
       open: true, // opens browser window automatically
       // Les crides a /api van al servidor del portatil (servidor/server.js, via PM2)
       proxy: {
-        '/api': 'http://localhost:3003'
+        '/api': 'http://localhost:3003',
+        '/fotos': 'http://localhost:3003'
       }
     },
 

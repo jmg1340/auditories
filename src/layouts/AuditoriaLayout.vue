@@ -17,6 +17,9 @@
           {{ titolApp }}
         </q-toolbar-title>
 
+        <!-- Fotos pendents d'enviar (nomes es veu si n'hi ha) -->
+        <cmp_cuaFotos />
+
         <q-btn
           flat
           dense
@@ -139,9 +142,12 @@
 <script>
 import { openURL } from 'quasar'
 import docDef from "../pages/pdfMake2/documentDefinition.js";
+import { desarAuditories } from "../js/desarAuditories"
+import cmp_cuaFotos from "../components/cuaFotos"
 
 export default {
   name: 'MyLayout',
+  components: { cmp_cuaFotos },
   data () {
     return {
       leftDrawerOpen: false
@@ -151,34 +157,8 @@ export default {
     openURL,
 
     guardarAuditories: function(){
-      let value = this.$store.state.mAuditoria.auditories
-      this.$q.localStorage.set("keyArrAuditories", value)
-
-      // Desa tambe al servidor del portatil, perque mobil i portatil comparteixin les dades
-      this.$axios.put("/api/auditories", value)
-        .then((resposta) => {
-          // Si respon un altre servidor (p. ex. `serve`), no hi ha { ok: true }: no s'ha desat
-          if (!resposta.data || resposta.data.ok !== true) throw new Error("Resposta inesperada del servidor")
-          this.$q.notify({
-            color: "green-8",
-            textColor: "white",
-            message: "Guardat al servidor (" + resposta.data.total + " auditories) i a localStorage",
-            position: "top-right",
-            multiLine: true,
-            timeout: 1500
-          })
-        })
-        .catch((e) => {
-          console.log("Error desant al servidor:", e)
-          this.$q.notify({
-            color: "orange-9",
-            textColor: "white",
-            message: "Només guardat en local (localStorage). El servidor no està disponible.",
-            position: "top-right",
-            multiLine: true,
-            timeout: 4000
-          })
-        })
+      // Desa al servidor del portatil i a localStorage (src/js/desarAuditories.js)
+      desarAuditories(this)
     },
 
     generarPDF: function () {

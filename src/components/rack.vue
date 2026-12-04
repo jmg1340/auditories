@@ -1,6 +1,15 @@
 <template>
 
 	<div>
+		<!-- FOTOS DEL RACK (clau: rack<N>__apartat__rack) -->
+		<div class="row items-center q-px-sm q-py-sm jmg_bordeInferior">
+			<div class="col text-weight-medium">FOTOS RACK Nº {{ numRack }}</div>
+			<cmp_fotos nomesBoto clau="apartat__rack" :prefix="'rack' + numRack" />
+			<div class="col-12">
+				<cmp_fotos nomesMiniatures clau="apartat__rack" :prefix="'rack' + numRack" />
+			</div>
+		</div>
+
 		<cmp_inputText
 			etiqueta="UBICACIÓN:"
 			arrCamps="['ubicacio']"
@@ -253,6 +262,7 @@ import cmp_inputSiNoObsrv from "./inputSiNoObsrv"
 import cmp_inputOpcionsUnicaResposta from "./inputOpcionsUnicaResposta"
 import cmp_inputOpcionsMultipleResposta from "./inputOpcionsMultipleResposta"
 import cmp_frasesHelp from "../components/frasesHelp"
+import cmp_fotos from "./fotos"
 
 import {frasesHelp} from "../statics/js/_biblia.js"
 
@@ -267,7 +277,8 @@ export default {
 		cmp_inputSiNoObsrv,
 		cmp_inputOpcionsUnicaResposta,
 		cmp_inputOpcionsMultipleResposta,
-		cmp_frasesHelp
+		cmp_frasesHelp,
+		cmp_fotos
 	},
 
 	props: ['objRack', 'numRack'],

@@ -13,6 +13,8 @@
 		/>
 		<div class="col-4 q-pr-sm q-pr-xs text-left" @dblclick="posarValorANull">
 			{{ etiqueta}}
+			<!-- Boto de fotos (nomes a les preguntes marcades amb l'atribut `fotos`) -->
+			<cmp_fotos v-if="ambFotos" nomesBoto :arrCamps="arrCamps" :prefix="prefixFotos" />
 		</div>
 		<div class="col-3" >
 			<q-radio v-model="campTemplate" val=true label="Sí" color="black" dense class="q-ml-sm"  :disable="deshabilitat"/>
@@ -20,6 +22,11 @@
 		</div>
 		<div class="col-4">
 			<q-input v-model="campTemplate2" dense bg-color="brown-2" color="red-10" autogrow filled :disable="deshabilitat"/>
+		</div>
+
+		<!-- Miniatures de les fotos de la pregunta -->
+		<div v-if="ambFotos" class="col-12">
+			<cmp_fotos nomesMiniatures :arrCamps="arrCamps" :prefix="prefixFotos" />
 		</div>
 
 
@@ -39,12 +46,15 @@
 
 <script>
 import cmp_frasesHelp from "../components/frasesHelp"
+import cmp_fotos from "../components/fotos"
 import {frasesHelp} from "../statics/js/_biblia.js"
 
 export default {
 	name: 'PageIndex',
-	props: ['etiqueta', 'arrCamps', 'arrCampsDos', 'objRack', 'help', 'deshabilitat'],
-	components: { cmp_frasesHelp },
+	// fotos: atribut opcional. Sense valor (`fotos`) activa les fotos de la pregunta;
+	// amb un text (p. ex. fotos="rack2") el fa servir de prefix de la clau.
+	props: ['etiqueta', 'arrCamps', 'arrCampsDos', 'objRack', 'help', 'deshabilitat', 'fotos'],
+	components: { cmp_frasesHelp, cmp_fotos },
 
 	created () {
 	
@@ -86,6 +96,14 @@ export default {
 	},
 
 	computed: {
+
+		ambFotos () {
+			return this.fotos !== undefined && this.fotos !== null && this.fotos !== false
+		},
+
+		prefixFotos () {
+			return (typeof this.fotos === 'string' && this.fotos !== '') ? this.fotos : undefined
+		},
 
 		campTemplate: {
 			get() {

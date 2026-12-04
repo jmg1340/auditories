@@ -14,7 +14,7 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Medios audiovisuales" />
+					<cmp_Titol2 titol="Medios audiovisuales" fotos="apartat__CU__mitjansAudiovisuals" />
 					<q-btn
 						dense
 						noCaps
@@ -92,7 +92,7 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Telefono de supervivencia" />
+					<cmp_Titol2 titol="Telefono de supervivencia" fotos="apartat__CU__telefonSupervivencia" />
 					<q-btn
 						dense
 						noCaps
