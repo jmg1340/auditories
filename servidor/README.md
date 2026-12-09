@@ -88,7 +88,7 @@ La ruta de carpetes **és** l'associació amb la pregunta. La foto **no** es des
 - `clau`:
   - **Preguntes:** la ruta `arrCamps` unida amb `__`, p. ex. `seguretatInformacio__suportsFisics__existeix`.
   - **Apartats:** `apartat__...`, p. ex. `apartat__sala__SAI`.
-  - **Racks:** `rack<N>__apartat__rack`.
+  - **Racks:** `rack_<uidRack>__apartat__rack`. `uidRack` és l'identificador estable de cada rack (es genera en crear-lo o en carregar un rack que no en té). No es fa servir el número del rack, que canvia quan se n'elimina un.
 
 **Enviament en segon pla** ([src/boot/cuaFotos.js](../src/boot/cuaFotos.js)):
 - **Reducció:** cada foto es redueix al mòbil (màxim 1600 px, JPEG, uns 300 KB) i es desa a la base de dades del navegador (IndexedDB). Després s'envia al servidor.

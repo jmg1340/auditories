@@ -292,6 +292,18 @@ const cuaFotos = {
 		})
 	},
 
+	// Elimina totes les fotos d'una clau (p. ex. en eliminar un rack): descarta les pendents i esborra les del servidor
+	eliminarClau (uid, clau) {
+		const ids = estat.pendents.filter((p) => p.uid === uid && p.clau === clau).map((p) => p.id)
+		return Promise.all(ids.map((id) => this.cancellar(id)))
+			.then(() => this.carregarServidor(uid, true))
+			.then(() => {
+				const noms = (estat.uidServidor === uid && estat.servidor[clau]) ? estat.servidor[clau].slice() : []
+				return Promise.all(noms.map((nom) => this.eliminarDelServidor(uid, clau, nom)))
+			})
+			.catch((e) => console.log("No s'han pogut eliminar les fotos de " + clau + ":", e))
+	},
+
 	// En eliminar una auditoria: descarta les pendents i el servidor en mou les fotos a fotos_eliminades/
 	eliminarAuditoria (uid) {
 		return this.cancellarTotes(uid)

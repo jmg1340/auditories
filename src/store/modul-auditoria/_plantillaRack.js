@@ -1,6 +1,7 @@
 export default {
 
   idRack: null,	// necessari per la key del v-for
+  uidRack: null,	// identificador estable del rack (les seves fotos hi van associades); l'assigna src/store/modul-auditoria/uid.js
 
   ubicacio: null,
   tipusRack: null,

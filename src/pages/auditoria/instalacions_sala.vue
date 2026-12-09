@@ -183,7 +183,7 @@
 					<q-card-section class="bg-grey-2">
 
 
-						<q-expansion-item v-for="(rack, indexRack) in arrRacks" :key="indexRack" dense class=" q-mb-sm" :header-style="{ backgroundColor: '#f7ecc3' }">
+						<q-expansion-item v-for="(rack, indexRack) in arrRacks" :key="rack.uidRack || indexRack" dense class=" q-mb-sm" :header-style="{ backgroundColor: '#f7ecc3' }">
 							<template v-slot:header>
 								<!-- 								
 								<q-item-section avatar>
@@ -192,7 +192,11 @@
 								-->
 
 								<q-item-section class="text-bold text-h4">
-									Rack nº {{ indexRack + 1 }}
+									<div class="row items-center no-wrap">
+										Rack nº {{ indexRack + 1 }}
+										<!-- Fotos del rack (les miniatures es veuen dins del rack) -->
+										<cmp_fotos v-if="rack.uidRack" nomesBoto clau="apartat__rack" :prefix="'rack_' + rack.uidRack" class="q-ml-sm" />
+									</div>
 								</q-item-section>
 
 								<q-item-section side>
@@ -554,6 +558,7 @@ import cmp_inputSiNoObsrv from "../../components/inputSiNoObsrv"
 import cmp_inputOpcionsUnicaResposta from "../../components/inputOpcionsUnicaResposta"
 import cmp_inputOpcionsMultipleResposta from "../../components/inputOpcionsMultipleResposta"
 import cmp_rack from "../../components/rack"
+import cmp_fotos from "../../components/fotos"
 import cmp_frasesDialog from "../../components/frasesDialog"
 import cmp_frasesHelp from "../../components/frasesHelp"
 
@@ -572,6 +577,7 @@ export default {
 		cmp_inputOpcionsUnicaResposta,
 		cmp_inputOpcionsMultipleResposta,
 		cmp_rack,
+		cmp_fotos,
 		cmp_frasesDialog,
 		cmp_frasesHelp
 	},
@@ -595,10 +601,16 @@ export default {
 
 				this.$q.dialog({
 	        title: 'Confirmar',
-	        message: 'Eliminamos RACK ' + (indexRack + 1) +'?',
+	        message: 'Eliminamos RACK ' + (indexRack + 1) + ' (y sus fotos)?',
 	        cancel: true,
 	        persistent: true
 	      }).onOk(() => {
+	        // Les fotos del rack tambe s'eliminen (si no, quedarien orfes al servidor)
+	        const rack = this.arrRacks[indexRack]
+	        const uidAuditoria = this.$store.state.mAuditoria.auditories[this.$store.state.mAuditoria.indexArrAuditories].uidAuditoria
+	        if (rack && rack.uidRack && uidAuditoria) {
+	          this.$cuaFotos.eliminarClau(uidAuditoria, "rack_" + rack.uidRack + "__apartat__rack")
+	        }
 	        this.$store.dispatch("mAuditoria/actEliminarRack", indexRack)
 	      }).onOk(() => {
 	        // console.log('>>>> second OK catcher')

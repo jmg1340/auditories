@@ -55,7 +55,7 @@ Algunes preguntes i apartats tenen una icona de càmera. En prémer-la, es pot *
 Preguntes i apartats marcats:
 
 - **Instal. 1:**
-  - apartats: Accesibilidad sala, WAN proveedor externo, cada Rack (nº 1-3) i SAI;
+  - apartats: Accesibilidad sala, WAN proveedor externo, cada Rack (icona a la capçalera «Rack nº N»; les fotos s'eliminen si s'elimina el rack) i SAI;
   - preguntes: «Climatización sala?» i «Elementos de baja inventario?».
 - **Instal. 2:**
   - apartats: LAN Equipos, APs Wifi, Cobertura WIFI (mediciones), Telemedicina, Area de trabajo (Puestos de trabajo), Firma biométrica i Gestión de turnos;

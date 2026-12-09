@@ -1,16 +1,17 @@
 // Carrega les auditories al store, un sol cop per sessio (state.carregarAuditories).
 // Primer les demana al servidor del portatil; si el servidor es buit o no respon, fa servir localStorage.
-// Les auditories sense uidAuditoria en reben un i es desen de seguida, perque tots els dispositius el comparteixin.
+// Les auditories sense uidAuditoria i els racks sense uidRack en reben un i es desen de seguida, perque tots els dispositius el comparteixin.
 // - vm: el component Vue que la crida (per accedir a $store, $q i $axios)
 // Retorna una promesa que es resol amb true si ha carregat i false si ja estaven carregades.
 import { desarAuditories } from "./desarAuditories"
+import { comptarSenseUid } from "../store/modul-auditoria/uid"
 
 export function carregarAuditories (vm) {
 	if (!vm.$store.state.mAuditoria.carregarAuditories) return Promise.resolve(false)
 
-	// Carrega les auditories al store. Retorna quantes no tenien uidAuditoria
+	// Carrega les auditories al store. Retorna quants identificadors faltaven (uidAuditoria i uidRack)
 	const carregar = (dades) => {
-		const senseUid = dades.filter((a) => a && !a.uidAuditoria).length
+		const senseUid = comptarSenseUid(dades)
 		vm.$store.dispatch("mAuditoria/actCarregarAuditories", dades)
 		return senseUid
 	}
@@ -33,7 +34,7 @@ export function carregarAuditories (vm) {
 			const senseUid = (dades.length > 0) ? carregar(dades) : carregarDeLocal()
 			// Es desen de seguida els identificadors nous (o les dades locals, si el servidor era buit)
 			if (senseUid > 0) {
-				console.log("Assignats " + senseUid + " uidAuditoria nous: es desen al servidor")
+				console.log("Assignats " + senseUid + " identificadors nous (uidAuditoria / uidRack): es desen al servidor")
 				return desarAuditories(vm, { silenci: true })
 			}
 		})

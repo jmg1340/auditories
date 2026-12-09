@@ -38,6 +38,7 @@ export function mutSubstituirAuditoria ( state, payload ) {
 		const anterior = state.auditories[payload.index]
 		payload.objAuditoria.uidAuditoria = (anterior && anterior.uidAuditoria) || nouUidAuditoria()
 	}
+	assegurarUids([payload.objAuditoria])	// uidRack dels racks que no en tinguin
 	state.auditories[payload.index] = payload.objAuditoria
 }
 
@@ -97,6 +98,7 @@ export function mutEliminarAuditoria ( state, indexARR ) {
 
 export function mutAfegirRack ( state) {
 	let nouObjRack = JSON.parse(JSON.stringify(state.rackPlantilla))
+	nouObjRack.uidRack = nouUidAuditoria()	// identificador estable (fotos del rack)
 
 	// afegeix nou rack al final de la matriu
 	state.auditories[state.indexArrAuditories].instalacionsComunicacions.sala.racks.push(nouObjRack)

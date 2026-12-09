@@ -1,13 +1,10 @@
 <template>
 
 	<div>
-		<!-- FOTOS DEL RACK (clau: rack<N>__apartat__rack) -->
-		<div class="row items-center q-px-sm q-py-sm jmg_bordeInferior">
-			<div class="col text-weight-medium">FOTOS RACK Nº {{ numRack }}</div>
-			<cmp_fotos nomesBoto clau="apartat__rack" :prefix="'rack' + numRack" />
-			<div class="col-12">
-				<cmp_fotos nomesMiniatures clau="apartat__rack" :prefix="'rack' + numRack" />
-			</div>
+		<!-- FOTOS DEL RACK: miniatures (el boto de camera es a la capcalera del rack, instalacions_sala.vue).
+		     Clau: rack_<uidRack>__apartat__rack (per uid, no per numero: el numero canvia si s'elimina un rack) -->
+		<div v-if="objRack.uidRack" class="q-px-sm">
+			<cmp_fotos nomesMiniatures clau="apartat__rack" :prefix="'rack_' + objRack.uidRack" />
 		</div>
 
 		<cmp_inputText
