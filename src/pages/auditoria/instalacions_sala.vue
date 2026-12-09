@@ -322,7 +322,7 @@
 									etiqueta="SAI - Elementos:"
 									arrEtiquetes="['router', 'Router NFS', 'router4G', 'Switch1', 'Switch2', 'Switch3', 'Convertidor Medios 1', 'Convertidor Medios 2', 'Hilo Musical', 'Raspberry', 'Ampli Hilo M.']"
 									arrArrelCamps="['instalacionsComunicacions', 'sala', 'SAI', 'elementsConnectatsSAI']"
-									arrCampsFinals="['router', 'routerNFS', 'router4G', 'switch1', 'switch2', 'switch3', 'convertidorLinia1', 'convertidorLinia2', 'raspberry', 'filMusical', 'ampliFilM']"
+									arrCampsFinals="['router', 'routerNFS', 'router4G', 'switch1', 'switch2', 'switch3', 'convertidorLinia1', 'convertidorLinia2', 'filMusical', 'raspberry', 'ampliFilM']"
 								/>
 							</q-card-section>
 						</q-card>
@@ -346,7 +346,7 @@
 									etiqueta="NETA - Elementos:"
 									arrEtiquetes="['router', 'Router NFS', 'router4G', 'Switch1', 'Switch2', 'Switch3', 'Convertidor Medios 1', 'Convertidor Medios 2', 'Hilo Musical', 'Raspberry', 'Ampli Hilo M.']"
 									arrArrelCamps="['instalacionsComunicacions', 'sala', 'SAI', 'elementsRegletaNeta']"
-									arrCampsFinals="['router', 'routerNFS', 'router4G', 'switch1', 'switch2', 'switch3', 'convertidorLinia1', 'convertidorLinia2', 'raspberry', 'filMusical', 'ampliFilM']"
+									arrCampsFinals="['router', 'routerNFS', 'router4G', 'switch1', 'switch2', 'switch3', 'convertidorLinia1', 'convertidorLinia2', 'filMusical', 'raspberry', 'ampliFilM']"
 								/>
 							</q-card-section>
 						</q-card>
@@ -370,7 +370,7 @@
 									etiqueta="BRUTA - Elementos:"
 									arrEtiquetes="['router', 'Router NFS', 'router4G', 'Switch1', 'Switch2', 'Switch3', 'Convertidor Medios 1', 'Convertidor Medios 2', 'Hilo Musical', 'Raspberry', 'Ampli Hilo M.']"
 									arrArrelCamps="['instalacionsComunicacions', 'sala', 'SAI', 'elementsRegletaBruta']"
-									arrCampsFinals="['router', 'routerNFS', 'router4G', 'switch1', 'switch2', 'switch3', 'convertidorLinia1', 'convertidorLinia2', 'raspberry', 'filMusical', 'ampliFilM']"
+									arrCampsFinals="['router', 'routerNFS', 'router4G', 'switch1', 'switch2', 'switch3', 'convertidorLinia1', 'convertidorLinia2', 'filMusical', 'raspberry', 'ampliFilM']"
 								/>
 							</q-card-section>
 						</q-card>
@@ -384,7 +384,7 @@
 									etiqueta="SENSE V. - Elementos:"
 									arrEtiquetes="['router', 'Router NFS', 'router4G', 'Switch1', 'Switch2', 'Switch3', 'Convertidor Medios 1', 'Convertidor Medios 2', 'Hilo Musical', 'Raspberry', 'Ampli Hilo M.']"
 									arrArrelCamps="['instalacionsComunicacions', 'sala', 'SAI', 'elementsSenseVerificar']"
-									arrCampsFinals="['router', 'routerNFS', 'router4G', 'switch1', 'switch2', 'switch3', 'convertidorLinia1', 'convertidorLinia2', 'raspberry', 'filMusical', 'ampliFilM']"
+									arrCampsFinals="['router', 'routerNFS', 'router4G', 'switch1', 'switch2', 'switch3', 'convertidorLinia1', 'convertidorLinia2', 'filMusical', 'raspberry', 'ampliFilM']"
 								/>
 							</q-card-section>
 						</q-card>
