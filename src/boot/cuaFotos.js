@@ -206,9 +206,10 @@ const cuaFotos = {
 	urlFotoServidor,
 
 	// Afegeix una foto (Blob JPEG) a la cua. Retorna una promesa amb el nom de la foto.
-	afegir (uid, clau, blob) {
+	// - nomFoto (opcional): nom que s'ha de conservar (fotos importades d'un .zip). Si no, es genera.
+	afegir (uid, clau, blob, nomFoto) {
 		const id = nouId()
-		const nom = id + '.jpg'
+		const nom = (nomFoto && /^[A-Za-z0-9_-]{1,80}\.jpg$/.test(nomFoto)) ? nomFoto : id + '.jpg'
 		blobs.set(id, blob)
 		estat.pendents.push({
 			id, uid, clau, nom,

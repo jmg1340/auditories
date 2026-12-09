@@ -88,21 +88,34 @@ El desplegable «Seleccionar auditoría» mostra cada auditoria amb el **nom del
 
 | Selecció | «Mostrar datos pelados» / «COPIAR» | Botó «EXPORTAR» |
 | --- | --- | --- |
-| *todas las auditorias* (o res) | Totes les auditories (llista JSON) | `auditorias.json` amb totes les auditories |
-| Una auditoria | Només aquella auditoria (objecte JSON) | `auditoria_<centre>_<data>.json` amb només aquella auditoria (sense accents ni espais al nom) |
+| *todas las auditorias* (o res) | Totes les auditories (llista JSON) | `auditorias.zip` (o `.json`) amb totes les auditories |
+| Una auditoria | Només aquella auditoria (objecte JSON) | `auditoria_<centre>_<data>.zip` (o `.json`) amb només aquella auditoria (sense accents ni espais al nom) |
 
 El text del botó indica en cada moment quin fitxer es desarà.
+
+**Incluir fotos (.zip)** (marcat per defecte): el fitxer és un `.zip` que conté el mateix JSON i les fotos de les auditories exportades, tal com són al servidor:
+
+```
+auditoria_<centre>_<data>.json      (o auditorias.json)
+fotos/<uidAuditoria>/<clau>/<nom>.jpg
+```
+
+- Les fotos es descarreguen del servidor del portàtil (cal que respongui); la pantalla en mostra el progrés.
+- Les fotos que encara són a la cua (pendents d'enviar) **no** s'hi inclouen: un avís diu quantes en falten.
+- Desmarcant l'opció, s'exporta només el `.json`, com abans.
+- Es fa servir la llibreria [JSZip](https://stuk.github.io/jszip/) (`npm install`).
 
 Per a còpies de seguretat completes, exporteu amb *todas las auditorias*. Els dos tipus de fitxer es poden tornar a carregar amb [Importar](#importar).
 
 #### Importar
 
-1. **Seleccionar el fitxer** `.json` exportat. Pot ser el de totes les auditories (`auditorias.json`) o el d'una sola (`auditoria_<centre>_<data>.json`). També es pot enganxar el contingut a l'apartat plegable «...o pega el contenido del fichero».
+1. **Seleccionar el fitxer** exportat: el `.zip` (amb fotos) o el `.json`. Pot ser el de totes les auditories o el d'una sola. Si és un `.zip`, la pantalla diu quantes fotos conté. També es pot enganxar el contingut a l'apartat plegable «...o pega el contenido del fichero».
 2. **Revisar** les auditories que conté (centre i data). Si a la plantilla actual hi ha **camps nous** que no són al fitxer, s'hi afegeixen automàticament amb el valor per defecte de la plantilla (també als racks), i la pantalla diu quants n'ha afegit. Els valors que ja hi havia no es toquen.
 3. **Importar.** L'app pregunta què fer:
-   - **Añadirlas a las auditorías existentes**: les auditories del fitxer s'afegeixen a les de l'app. Si alguna ja hi era (mateix `uidAuditoria`), s'afegeix com a **còpia** amb un identificador nou i sense les seves fotos, perquè no es barregin amb les de l'original.
+   - **Añadirlas a las auditorías existentes**: les auditories del fitxer s'afegeixen a les de l'app. Si alguna ja hi era (mateix `uidAuditoria`), s'afegeix com a **còpia** amb un identificador nou, perquè les seves fotos no es barregin amb les de l'original. Amb un `.zip`, la còpia té les seves fotos; amb un `.json`, queda sense fotos.
    - **Sustituir TODAS las auditorías de la app**: es demana una segona confirmació. Les auditories actuals es reemplacen per les del fitxer. Les seves fotos es queden al servidor, però sense cap auditoria associada.
-4. Les dades es **desen automàticament** al servidor i a `localStorage`, sense prémer Guardar, i l'app torna a la llista d'auditories. Si cal desfer una substitució, la versió anterior és a `dades/auditories.bak.json` del portàtil.
+4. Les fotos del `.zip` es posen a la **cua d'enviament** i arriben al servidor en segon pla, com les fetes amb la càmera (amb reintents; l'indicador de la barra superior en mostra les pendents). Conserven el nom: tornar a importar el mateix `.zip` no crea fotos duplicades.
+5. Les dades es **desen automàticament** al servidor i a `localStorage`, sense prémer Guardar, i l'app torna a la llista d'auditories. Si cal desfer una substitució, la versió anterior és a `dades/auditories.bak.json` del portàtil.
 
 > Abans d'importar, la pantalla carrega les auditories de l'app (del servidor) si encara no s'havien carregat. Així, en afegir-n'hi de noves, no es perden les que ja hi havia.
 

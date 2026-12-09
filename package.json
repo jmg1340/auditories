@@ -7,13 +7,16 @@
   "author": "",
   "private": true,
   "scripts": {
-    "test": "echo \"No test specified\" && exit 0"
+    "dev": "NODE_OPTIONS=--openssl-legacy-provider quasar dev",
+    "build": "NODE_OPTIONS=--openssl-legacy-provider quasar build",
+    "servidor": "node servidor/server.js"
   },
   "dependencies": {
     "@quasar/cli": "^2.5.0",
     "@quasar/extras": "^1.8.1",
     "axios": "^0.18.1",
     "canvas2pdf": "^1.0.7",
+    "jszip": "^3.10.2",
     "python": "0.0.4",
     "quasar": "^1.11.3"
   },
@@ -28,10 +31,5 @@
   },
   "browserslist": [
     "last 1 version, not dead, ie >= 11"
-  ],
-  "scripts": {
-    "dev": "NODE_OPTIONS=--openssl-legacy-provider quasar dev",
-    "build": "NODE_OPTIONS=--openssl-legacy-provider quasar build",
-    "servidor": "node servidor/server.js"
-  }
+  ]
 }

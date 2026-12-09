@@ -90,6 +90,8 @@ La ruta de carpetes **és** l'associació amb la pregunta. La foto **no** es des
   - **Apartats:** `apartat__...`, p. ex. `apartat__sala__SAI`.
   - **Racks:** `rack_<uidRack>__apartat__rack`. `uidRack` és l'identificador estable de cada rack (es genera en crear-lo o en carregar un rack que no en té). No es fa servir el número del rack, que canvia quan se n'elimina un.
 
+**Passar auditories amb fotos a un altre portàtil:** com que les fotos no són al JSON, cal fer servir **Exportar** amb «Incluir fotos (.zip)» i **Importar** aquest `.zip`. El zip porta el JSON i `fotos/<uidAuditoria>/<clau>/<nom>.jpg`; en importar-lo, les fotos s'envien al servidor nou amb la cua de fotos (sota el `uidAuditoria` final, també si l'auditoria s'afegeix com a còpia).
+
 **Enviament en segon pla** ([src/boot/cuaFotos.js](../src/boot/cuaFotos.js)):
 - **Reducció:** cada foto es redueix al mòbil (màxim 1600 px, JPEG, uns 300 KB) i es desa a la base de dades del navegador (IndexedDB). Després s'envia al servidor.
 - **No bloqueja l'app:** es pot continuar treballant mentre s'envien.

@@ -7,12 +7,12 @@
 
 				<!-- 1. ORIGEN: FITXER .json (o contingut enganxat) -->
 				<q-card class="q-pa-md">
-					<div class="text-subtitle1 text-weight-medium q-mb-sm">1. Selecciona el fichero JSON exportado</div>
+					<div class="text-subtitle1 text-weight-medium q-mb-sm">1. Selecciona el fichero exportado (.zip con fotos o .json)</div>
 
 					<q-file
 						v-model="fitxer"
-						accept=".json,application/json"
-						label="Fichero .json (todas las auditorías o una sola)"
+						accept=".json,application/json,.zip,application/zip"
+						label="Fichero .zip o .json (todas las auditorías o una sola)"
 						filled
 						clearable
 						@input="llegirFitxer"
@@ -58,6 +58,11 @@
 						en {{ origen }}
 					</div>
 
+					<div v-if="fotosZip" class="text-caption text-blue-10">
+						<q-icon name="photo_library" class="q-mr-xs" />
+						{{ fotosZip.length === 1 ? '1 foto' : fotosZip.length + ' fotos' }} en el fichero.
+					</div>
+
 					<q-list dense separator class="q-my-sm">
 						<q-item v-for="(auditoria, index) in auditoriesLlegides" :key="index">
 							<q-item-section>{{ etiqueta(auditoria) }}</q-item-section>
@@ -94,6 +99,10 @@
 import { carregarAuditories } from "../js/carregarAuditories"
 import { desarAuditories } from "../js/desarAuditories"
 import { completarAuditoria } from "../js/completarAuditoria"
+import JSZip from "jszip"
+
+// Ruta d'una foto dins del .zip exportat: fotos/<uidAuditoria>/<clau>/<nom>.jpg (mateixos patrons que el servidor)
+const RE_FOTO_ZIP = /^fotos\/([A-Za-z0-9_-]{1,64})\/([A-Za-z0-9_-]{1,200})\/([A-Za-z0-9_-]{1,80}\.jpg)$/
 
 function esObjectePla (valor) {
 	return valor !== null && typeof valor === 'object' && !Array.isArray(valor)
@@ -110,6 +119,7 @@ export default {
 			error: "",
 			auditoriesLlegides: null, // auditories del fitxer, ja completades amb la plantilla
 			campsAfegits: 0,
+			fotosZip: null, // fotos del .zip: [{ uid, clau, nom, entrada }] (null si es un .json)
 			auditoriesCarregades: false, // les de l'app (cal tenir-les abans d'afegir-hi les importades)
 			important: false
 		}
@@ -132,16 +142,43 @@ export default {
 			this.error = ""
 			this.auditoriesLlegides = null
 			this.campsAfegits = 0
+			this.fotosZip = null
 		},
 
 		llegirFitxer (fitxer) {
 			this.reiniciar()
 			if (!fitxer) return
+			if (/\.zip$/i.test(fitxer.name)) return this.llegirZip(fitxer)
 
 			const lector = new FileReader()
 			lector.onload = () => this.processarText(lector.result, "«" + fitxer.name + "»")
 			lector.onerror = () => { this.error = "No se ha podido leer el fichero." }
 			lector.readAsText(fitxer, "utf-8")
+		},
+
+		// .zip exportat amb fotos: el .json de l'arrel i les fotos (fotos/<uid>/<clau>/<nom>.jpg)
+		llegirZip (fitxer) {
+			JSZip.loadAsync(fitxer)
+				.then((zip) => {
+					const jsons = zip.file(/^[^/]+\.json$/i)
+					if (jsons.length !== 1) throw new Error(jsons.length === 0 ? "no contiene ningún fichero .json" : "contiene más de un fichero .json")
+
+					const fotos = []
+					zip.forEach((ruta, entrada) => {
+						const m = RE_FOTO_ZIP.exec(ruta)
+						if (m && !entrada.dir) fotos.push({ uid: m[1], clau: m[2], nom: m[3], entrada })
+					})
+
+					return jsons[0].async("string").then((text) => {
+						this.processarText(text, "«" + fitxer.name + "»")
+						if (this.auditoriesLlegides) this.fotosZip = fotos
+					})
+				})
+				.catch((e) => {
+					console.log("Error llegint el zip:", e)
+					this.reiniciar()
+					this.error = "No se ha podido leer el fichero .zip: " + e.message
+				})
 		},
 
 		// Llegeix el JSON (llista d'auditories o una sola) i el completa amb els camps nous de la plantilla
@@ -218,6 +255,7 @@ export default {
 		ferImportacio (mode) {
 			this.important = true
 			const auditories = JSON.parse(JSON.stringify(this.auditoriesLlegides))
+			const uidsOriginals = auditories.map((a) => a.uidAuditoria) // per saber on van les fotos del zip
 			let copies = 0
 
 			if (mode === "afegir") {
@@ -236,14 +274,24 @@ export default {
 				this.$store.dispatch("mAuditoria/actImportarAuditories", JSON.stringify(auditories))
 			}
 
-			// Es desa de seguida al servidor i a localStorage
-			desarAuditories(this, { silenci: true }).then(() => {
+			// uid original (del fitxer) -> uid final a l'app (una copia n'ha rebut un de nou a la mutacio;
+			// en substituir, l'objecte del store es un altre pero conserva el mateix uid)
+			const uidsFinals = {}
+			uidsOriginals.forEach((uidOriginal, i) => {
+				if (uidOriginal) uidsFinals[uidOriginal] = auditories[i].uidAuditoria || uidOriginal
+			})
+
+			// Es desa de seguida al servidor i a localStorage; despres, les fotos del zip van a la cua d'enviament
+			desarAuditories(this, { silenci: true }).then(() => this.encuarFotos(uidsFinals)).then((nFotos) => {
 				this.important = false
 				let missatge = (auditories.length === 1 ? "Importada 1 auditoría" : "Importadas " + auditories.length + " auditorías") +
 					(mode === "afegir" ? " (añadidas a las existentes)." : " (sustituyendo todas las anteriores).")
 				if (this.campsAfegits > 0) missatge += " Se han completado " + this.campsAfegits + " campos nuevos."
-				if (copies === 1) missatge += " 1 ya existía en la app: se ha añadido como copia, sin sus fotos."
-				if (copies > 1) missatge += " " + copies + " ya existían en la app: se han añadido como copias, sin sus fotos."
+				const ambFotos = this.fotosZip !== null
+				const textCopia = ambFotos ? " con sus fotos." : " sin sus fotos."
+				if (copies === 1) missatge += " 1 ya existía en la app: se ha añadido como copia," + textCopia
+				if (copies > 1) missatge += " " + copies + " ya existían en la app: se han añadido como copias," + textCopia
+				if (nFotos > 0) missatge += " " + (nFotos === 1 ? "1 foto se está enviando" : nFotos + " fotos se están enviando") + " al servidor en segundo plano."
 
 				this.$q.notify({
 					color: "green-8",
@@ -255,6 +303,21 @@ export default {
 				})
 				this.$router.push({ path: "/" })
 			})
+		},
+
+		// Posa les fotos del zip a la cua d'enviament (segon pla, amb reintents), conservant-ne el nom:
+		// tornar a importar el mateix zip sobreescriu les mateixes fotos, sense duplicats. Retorna quantes n'ha posat.
+		encuarFotos (uidsFinals) {
+			const fotos = (this.fotosZip || []).filter((f) => uidsFinals[f.uid])
+			return fotos.reduce((cadena, foto) => cadena.then((n) =>
+				foto.entrada.async("blob")
+					.then((blob) => this.$cuaFotos.afegir(uidsFinals[foto.uid], foto.clau, new Blob([blob], { type: "image/jpeg" }), foto.nom))
+					.then(() => n + 1)
+					.catch((e) => {
+						console.log("No s'ha pogut afegir la foto " + foto.nom + ":", e)
+						return n
+					})
+			), Promise.resolve(0))
 		}
 	}
 }
