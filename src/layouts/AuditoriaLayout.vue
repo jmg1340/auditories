@@ -131,7 +131,9 @@
     </q-drawer>
 
     <q-page-container>
-      <router-view />
+      <!-- Nomes es pinta el formulari quan hi ha una auditoria activa (despres de recarregar, cal recuperar-la) -->
+      <router-view v-if="objAuditoria" />
+      <div v-else class="q-pa-xl text-center text-grey-7">Cargando la auditoría...</div>
     </q-page-container>
   </q-layout>
 </template>
@@ -143,6 +145,11 @@
 import { openURL } from 'quasar'
 import docDef from "../pages/pdfMake2/documentDefinition.js";
 import { desarAuditories } from "../js/desarAuditories"
+import { carregarAuditories } from "../js/carregarAuditories"
+
+// Clau de sessionStorage amb l'uid de l'auditoria activa: permet recuperar-la en recarregar la pagina
+// (sessionStorage es per pestanya: dues pestanyes poden tenir auditories diferents obertes)
+const CLAU_AUDITORIA_ACTIVA = "uidAuditoriaActiva"
 import cmp_cuaFotos from "../components/cuaFotos"
 
 export default {
@@ -151,6 +158,30 @@ export default {
   data () {
     return {
       leftDrawerOpen: false
+    }
+  },
+  created () {
+    // En recarregar la pagina el store es buit: es tornen a carregar les auditories
+    // i es torna a seleccionar la que estava activa
+    if (this.objAuditoria) return
+    carregarAuditories(this).then(() => {
+      const uid = window.sessionStorage.getItem(CLAU_AUDITORIA_ACTIVA)
+      const index = this.$store.state.mAuditoria.auditories.findIndex((a) => uid && a.uidAuditoria === uid)
+      if (index >= 0) {
+        this.$store.commit("mAuditoria/mutEditarAuditoria", index)
+      } else {
+        // No se sap quina auditoria era: es torna al llistat
+        this.$router.replace({ path: "/" })
+      }
+    })
+  },
+  watch: {
+    // Es recorda l'auditoria activa per poder-la recuperar si es recarrega la pagina
+    uidAuditoriaActiva: {
+      immediate: true,
+      handler (uid) {
+        if (uid) window.sessionStorage.setItem(CLAU_AUDITORIA_ACTIVA, uid)
+      }
     }
   },
   methods: {
@@ -195,10 +226,16 @@ export default {
   computed: {
 
     titolApp: function() {
-      return "Auditoria " + this.$store.state.mAuditoria.auditories[this.$store.state.mAuditoria.indexArrAuditories].dadesCentre.nomCentre.toUpperCase()
+      if (!this.objAuditoria) return "Auditoria"
+      return "Auditoria " + (this.objAuditoria.dadesCentre.nomCentre || "").toUpperCase()
     },
     objAuditoria: function (){
-      return this.$store.state.mAuditoria.auditories[this.$store.state.mAuditoria.indexArrAuditories]
+      const mA = this.$store.state.mAuditoria
+      if (mA.indexArrAuditories === null) return undefined
+      return mA.auditories[mA.indexArrAuditories]
+    },
+    uidAuditoriaActiva: function () {
+      return this.objAuditoria ? this.objAuditoria.uidAuditoria : null
     },
 
   }
