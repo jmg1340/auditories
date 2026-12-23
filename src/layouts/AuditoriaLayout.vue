@@ -108,7 +108,7 @@
           </q-item-section>
           <q-item-section>
             <q-item-label>CheckList PDF</q-item-label>
-            <q-item-label caption>Generar PDF (v.14) del checklist</q-item-label>
+            <q-item-label caption>Generar PDF (v.15) del checklist</q-item-label>
           </q-item-section>
         </q-item>
 

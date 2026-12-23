@@ -214,5 +214,4 @@ Quan es prem **Guardar**, les dades es desen al servidor del portàtil (`dades/a
 
 - Interfície en castellà; codi i comentaris en català.
 - `src/store/modul-auditoria/old/` (amb `__auditoriaPlantillaJMG.js`) i `pages/pdfMake*` es conserven com a referència o per compatibilitat.
-- El `package.json` té la clau `scripts` duplicada: la segona (`dev`/`build`) sobreescriu la primera (`test`).
 - Configuració de Quasar: [`quasar.conf.js`](quasar.conf.js) ([documentació](https://v1.quasar.dev/quasar-cli/quasar-conf-js)).
