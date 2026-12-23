@@ -3,7 +3,7 @@
 	<div class="columns items-center q-mt-md">
 		<div class="row justify-center">
 
-			<q-card class="col-12 col-sm-8 q-pa-sm">
+			<q-card class="aud-targeta">
 
 				<cmp_Titol1 titol="FORMACION" />
 

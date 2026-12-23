@@ -10,8 +10,8 @@
 	      :pagination.sync="pagination"
 	      width="75%"
 	      :filter="filter"
-	      dense
-	      table-style="{background-color: 'yellow'}"
+	      flat
+	      class="aud-taula"
 	    >
 	      <template v-slot:top-right>
 
@@ -29,10 +29,11 @@
 
 	        <!-- boto nova auditoria -->
 	        <q-btn
-	          color="green-8"
-	          icon="fiber_new"
-	          align="center"
-	          class="q-mr-md"
+	          color="primary"
+	          icon="add"
+	          label="Nueva auditoría"
+	          unelevated
+	          no-caps
 	          @click="novaAuditoria" />
 
 	      </template>
@@ -52,8 +53,8 @@
 
 	        <!-- columna amb botons edicio i eliminar -->
 	        <q-td key="idAuditoria" :props="props" >
-	          <q-btn size="sm" round dense color="warning" icon="create" @click="editarAuditoria(props.row)" class="q-mr-md" />
-	          <q-btn size="sm" round dense color="negative" icon="delete" @click="eliminarAuditoria(props.row)"  />
+	          <q-btn size="sm" round flat color="primary" icon="edit" @click="editarAuditoria(props.row)" class="q-mr-xs" />
+	          <q-btn size="sm" round flat color="negative" icon="delete_outline" @click="eliminarAuditoria(props.row)"  />
 	        </q-td>
 
 	      </q-tr>

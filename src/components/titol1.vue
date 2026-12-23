@@ -1,42 +1,34 @@
 <template>
-	
-	<q-card-section 
-			class="col-11 text-h5 text-white text-center bg-red-10 q-mb-md" >
-			
+
+	<!-- Capçalera d'apartat principal. El slot (opcional) es pinta a la dreta: botons "Frases", etc. -->
+	<div class="aud-titol1">
+		<div class="aud-titol__fila">
 			<q-icon
 				v-if="help"
-				dense
 				name="info"
-				flat
-				rounded
+				size="sm"
+				class="cursor-pointer q-mr-sm"
+				color="white"
 				@click="construirHelp(help)"
-				class="q-mr-xs"
-				color="blue-4"
 			/>
-			
-			
-			{{ titol }}
+
+			<div class="aud-titol__text">{{ titol }}</div>
 
 			<!-- Fotos de l'apartat (nomes si te l'atribut fotos="clau") -->
-			<cmp_fotos v-if="fotos" nomesBoto :clau="fotos" colorBoto="white" />
-			<cmp_fotos v-if="fotos" nomesMiniatures :clau="fotos" class="text-left" />
+			<cmp_fotos v-if="fotos" nomesBoto :clau="fotos" colorBoto="white" class="q-ml-xs" />
+
+			<q-space />
+			<div v-if="$slots.default" class="aud-titol__accions"><slot /></div>
+		</div>
+
+		<cmp_fotos v-if="fotos" nomesMiniatures :clau="fotos" />
 
 		<q-dialog v-model="alertaHelp">
 			<cmp_frasesHelp  :arrFrases="arrFrases" />
 		</q-dialog>
-
-
-
-
-	</q-card-section>
+	</div>
 
 </template>
-
-<style scope>
-	.q-card__section--vert{
-		padding: 3px;
-	}
-</style>
 
 <script>
 import cmp_frasesHelp from "../components/frasesHelp"

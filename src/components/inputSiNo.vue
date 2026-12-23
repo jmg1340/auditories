@@ -1,22 +1,21 @@
 <template>
 
-	<div class="row items-center q-py-sm q-px-sm jmg_bordeInferior">
-		<q-icon
-			v-if="help"
-			dense
-			name="info"
-			flat
-			rounded
-			@click="construirHelp(help)"
-			class="col-auto q-mr-xs"
-			color="blue-9"
-		/>
-		<div class="col-4 q-pr-sm text-left" @dblclick="posarValorANull">
+	<div class="row items-center aud-fila">
+		<div class="col-12 col-sm-4 col-md-3 aud-fila__etiqueta" @dblclick="posarValorANull">
+			<q-icon
+				v-if="help"
+				name="info"
+				size="xs"
+				class="aud-fila__ajuda"
+				color="blue-9"
+				@click="construirHelp(help)"
+				@dblclick.stop
+			/>
 			{{ etiqueta}}
 		</div>
-		<div class="col-7" >
-			<q-radio v-model="campTemplate" val=true :label="etiqV" color="black" dense class="q-ml-sm"/>
-			<q-radio v-model="campTemplate" val=false :label="etiqF" color="black" dense class="q-ml-sm" />
+		<div class="col-12 col-sm aud-fila__control">
+			<q-radio v-model="campTemplate" val=true :label="etiqV" color="primary" dense class="q-mr-md"/>
+			<q-radio v-model="campTemplate" val=false :label="etiqF" color="primary" dense class="q-mr-md" />
 		</div>
 
 

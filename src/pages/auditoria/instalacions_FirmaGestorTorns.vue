@@ -3,22 +3,25 @@
 	<div class="columns items-center q-mt-md">
 		<div class="row justify-center">
 
-			<q-card class="col-12 col-sm-8 q-pa-sm q-mt-lg">
+			<q-card class="aud-targeta">
 				<cmp_Titol1 titol="FIRMA BIOMÉTRICA Y GESTOR DE TURNOS" />
 
         <!-- FIRMA BIOMETRICA -->
 
         <q-card class="col-sm-6 col q-mb-md">
-          <cmp_Titol2 titol="FIRMA BIOMÉTRICA" fotos="apartat__firmaBiometrica" />
+          <cmp_Titol2 titol="FIRMA BIOMÉTRICA" fotos="apartat__firmaBiometrica">
 
           <q-btn
             dense
             noCaps
             label="Frases"
             @click="construirFrases('LAN-APs')"
-            class="col q-ml-md"
-            color="grey-9"
+            outline
+            size="sm"
+            color="grey-8"
           />
+
+          </cmp_Titol2>
 
           <q-card-section>
             <cmp_inputText

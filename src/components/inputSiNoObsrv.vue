@@ -1,27 +1,26 @@
 <template>
 
-	<div class="row items-center q-px-sm q-py-sm jmg_bordeInferior" :class="{'text-grey': deshabilitat}">
-		<q-icon
-			v-if="help"
-			dense
-			name="info"
-			flat
-			rounded
-			@click="construirHelp(help)"
-			class="col-auto q-mr-xs"
-			color="blue-9"
-		/>
-		<div class="col-4 q-pr-sm q-pr-xs text-left" @dblclick="posarValorANull">
+	<div class="row items-center aud-fila" :class="{'text-grey': deshabilitat}">
+		<div class="col-12 col-sm-4 col-md-3 aud-fila__etiqueta" @dblclick="posarValorANull">
+			<q-icon
+				v-if="help"
+				name="info"
+				size="xs"
+				class="aud-fila__ajuda"
+				color="blue-9"
+				@click="construirHelp(help)"
+				@dblclick.stop
+			/>
 			{{ etiqueta}}
 			<!-- Boto de fotos (nomes a les preguntes marcades amb l'atribut `fotos`) -->
 			<cmp_fotos v-if="ambFotos" nomesBoto :arrCamps="arrCamps" :prefix="prefixFotos" />
 		</div>
-		<div class="col-3" >
-			<q-radio v-model="campTemplate" val=true label="Sí" color="black" dense class="q-ml-sm"  :disable="deshabilitat"/>
-			<q-radio v-model="campTemplate" val=false label="No" color="black" dense class="q-ml-sm" :disable="deshabilitat"/>
+		<div class="col-auto col-sm-3 aud-fila__control">
+			<q-radio v-model="campTemplate" val=true label="Sí" color="primary" dense class="q-mr-md"  :disable="deshabilitat"/>
+			<q-radio v-model="campTemplate" val=false label="No" color="primary" dense class="q-mr-md" :disable="deshabilitat"/>
 		</div>
-		<div class="col-4">
-			<q-input v-model="campTemplate2" dense bg-color="brown-2" color="red-10" autogrow filled :disable="deshabilitat"/>
+		<div class="col aud-fila__obs">
+			<q-input v-model="campTemplate2" dense bg-color="blue-grey-1" color="primary" autogrow filled placeholder="Observaciones" :disable="deshabilitat"/>
 		</div>
 
 		<!-- Miniatures de les fotos de la pregunta -->

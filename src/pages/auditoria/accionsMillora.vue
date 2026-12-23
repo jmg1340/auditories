@@ -1,14 +1,14 @@
 <template>
-  <div class="column items-center q-mt-md">
+  <div class="columns items-center q-mt-md">
     <div class="row justify-center">
-      <q-card class="col-12 col-sm-8 q-pa-sm">
+      <q-card class="aud-targeta">
         <cmp_Titol1 titol="OBSERVACIONES / ACCIONES DE MEJORA" />
 
       <!-- OBSERVACIONES -->
 
-      <q-card class="column q-mb-md">
+      <q-card class="q-mb-md">
         <cmp_Titol2 titol="OBSERVACIONES" />
-        <q-card-section class="column">
+        <q-card-section class="aud-caselles">
           <cmp_inputCheckBox
             etiqueta="Rack. Limpieza con sistema aspiración aire:"
             arrCamps="['accionsMillora', 'observacions', 'rack', 'neteja']"
@@ -146,7 +146,7 @@
 
       <q-card class="q-mb-md">
         <cmp_Titol2 titol="NO CONFORMIDADES" />
-        <q-card-section class="column">
+        <q-card-section class="aud-caselles">
           <!-- <cmp_inputCheckBox
             etiqueta="Enviar pendrive emergencia:"
             arrCamps="['accionsMillora', 'NC', 'enviarPendriveEmergencia']"

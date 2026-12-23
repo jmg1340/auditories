@@ -1,12 +1,12 @@
 <template>
 
-	<div class="row items-center jmg_bordeInferior">
-		<div class="col-4 q-pr-sm text-left">
+	<div class="row items-center aud-fila">
+		<div class="col-12 col-sm-4 col-md-3 aud-fila__etiqueta">
 			{{ etiqueta}}
 		</div>
-		<div class="col-8" >
+		<div class="col-12 col-sm aud-fila__control">
 
-		    <q-input filled v-model="campTemplate" mask="date" :rules="['date']">
+		    <q-input filled dense bg-color="blue-grey-1" color="primary" hide-bottom-space v-model="campTemplate" mask="date" :rules="['date']">
 		      <template v-slot:append>
 		        <q-icon name="event" class="cursor-pointer">
 		          <q-popup-proxy ref="qDateProxy" transition-show="scale" transition-hide="scale">

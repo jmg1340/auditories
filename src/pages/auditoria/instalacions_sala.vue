@@ -4,19 +4,20 @@
 		<div class="row justify-center">
 
 
-			<q-card class="col-12 col-sm-8 q-pa-sm">
+			<q-card class="aud-targeta">
 
 
 				<!-- SALA DE COMUNICACIONES -->
-				<cmp_Titol1 titol="Sala de comunicaciones" />
+				<cmp_Titol1 titol="Sala de comunicaciones">
 
 				<q-btn
 					dense
 					noCaps
 					label="Frases"
 					@click="construirFrases('instalaciones-sala')"
-					class="col q-ml-md"
-					color="grey-9"
+					outline
+					size="sm"
+					color="white"
 				/>
 
 				<q-icon
@@ -25,9 +26,11 @@
 					flat
 					rounded
 					@click="construirHelp('existe sala')"
-					class="col-auto q-ml-md"
-					color="blue-9"
+					class="cursor-pointer q-ml-sm"
+					color="white"
 				/>
+
+				</cmp_Titol1>
 
 				<q-card-section>
 
@@ -102,16 +105,19 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="WAN proveedor externo" fotos="apartat__sala__WAN" />
+					<cmp_Titol2 titol="WAN proveedor externo" fotos="apartat__sala__WAN">
 
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('instalaciones-proveedorWAN')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+
+					</cmp_Titol2>
 
 					<q-card-section>
 						<cmp_inputOpcionsUnicaResposta
@@ -180,10 +186,10 @@
 					</q-card-section>
 
 					<!-- <q-card-section v-for="(rack, indexRack) in arrRacks" :key="indexRack" class="bg-grey-2"> -->
-					<q-card-section class="bg-grey-2">
+					<q-card-section class="aud-racks">
 
 
-						<q-expansion-item v-for="(rack, indexRack) in arrRacks" :key="rack.uidRack || indexRack" dense class=" q-mb-sm" :header-style="{ backgroundColor: '#f7ecc3' }">
+						<q-expansion-item v-for="(rack, indexRack) in arrRacks" :key="rack.uidRack || indexRack" dense class="aud-rack q-mb-sm" header-class="aud-rack__capcalera">
 							<template v-slot:header>
 								<!-- 								
 								<q-item-section avatar>
@@ -191,7 +197,7 @@
 								</q-item-section> 
 								-->
 
-								<q-item-section class="text-bold text-h4">
+								<q-item-section class="text-subtitle1 text-weight-bold">
 									<div class="row items-center no-wrap">
 										Rack nº {{ indexRack + 1 }}
 										<!-- Fotos del rack (les miniatures es veuen dins del rack) -->
@@ -206,6 +212,7 @@
 											round
 											icon="delete"
 											@click="eliminarRack(indexRack)"
+											flat
 											class="q-ml-md"
 											color="grey-7"
 										/>
@@ -246,16 +253,19 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="SAI" fotos="apartat__sala__SAI" />
+					<cmp_Titol2 titol="SAI" fotos="apartat__sala__SAI">
 
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('instalaciones-SAI')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+
+					</cmp_Titol2>
 
 					<q-card-section>
 						<cmp_inputOpcionsMultipleResposta
@@ -469,16 +479,19 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Aspecto / Climatización / Latiguillos..." />
+					<cmp_Titol2 titol="Aspecto / Climatización / Latiguillos...">
 
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('instalaciones-asepectoClimatizacionLatiguillos')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+
+					</cmp_Titol2>
 
 					<q-card-section>
 						<cmp_inputOpcionsUnicaResposta

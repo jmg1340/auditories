@@ -1,27 +1,25 @@
 <template>
 
-	<div class="row items-center q-py-md q-px-sm jmg_bordeInferior" :class="{'text-grey': deshabilitat}">
-		
-		<q-icon
-			v-if="help"
-			dense
-			name="info"
-			flat
-			rounded
-			@click="construirHelp(help)"
-			class="col-auto q-mr-xs"
-			color="blue-9"
-		/>
+	<div class="row items-center aud-fila" :class="{'text-grey': deshabilitat}">
 		
 		
 		
 		
-		<div class="col-4 q-pr-sm text-left" @dblclick="posarValorANull">
+		<div class="col-12 col-sm-4 col-md-3 aud-fila__etiqueta" @dblclick="posarValorANull">
+			<q-icon
+				v-if="help"
+				name="info"
+				size="xs"
+				class="aud-fila__ajuda"
+				color="blue-9"
+				@click="construirHelp(help)"
+				@dblclick.stop
+			/>
 			{{ etiqueta}}
 		</div>
-		<div class="col-7" >
+		<div class="col-12 col-sm aud-fila__control">
 			<!-- <div class="col-8" > -->
-				<q-radio v-for="(opcio) in opcions" :key="opcio.valor" v-model="campTemplate" :val="opcio.valor" :label="opcio.etiq" :color="opcio.color" dense :disable="deshabilitat"  class="q-ml-sm" />
+				<q-radio v-for="(opcio) in opcions" :key="opcio.valor" v-model="campTemplate" :val="opcio.valor" :label="opcio.etiq" :color="opcio.color" dense :disable="deshabilitat"  class="q-mr-md" />
 			<!-- </div> -->
 		</div>
 

@@ -1,1 +1,235 @@
 // app global css
+//
+// Estils comuns de l'app. Les classes aud-* les fan servir els layouts, els titols
+// (titol1, titol2, titolsRack) i els camps de formulari (input*).
+
+$fons-pagina = #f3f5f8
+$vora-suau = #e6e9ee
+$text-etiqueta = #37414f
+$vermell-titol = #b3261e
+
+body
+  background $fons-pagina
+  color #1f2933
+
+// ---------------------------------------------------------------- capçalera i menu
+.aud-header
+  background $primary
+  box-shadow 0 1px 4px rgba(0, 0, 0, .18)
+
+.aud-header .q-toolbar__title
+  font-size 1.1rem
+  font-weight 500
+  letter-spacing .2px
+
+.aud-tabs
+  background darken($primary, 18%)
+  color rgba(255, 255, 255, .72)
+
+.aud-tabs .q-tab
+  padding 0 14px
+  min-height 40px
+
+.aud-tabs .q-tab__label
+  font-size .85rem
+  font-weight 500
+
+.aud-tabs .q-tab--active
+  color #fff
+  background rgba(255, 255, 255, .08)
+
+.aud-drawer .q-item
+  border-radius 0 20px 20px 0
+  margin 2px 8px 2px 0
+  min-height 52px
+
+.aud-drawer .q-item.q-router-link--exact-active
+  background rgba($primary, .1)
+  color $primary
+
+// ---------------------------------------------------------------- pagines
+.aud-pagina
+  padding 12px 12px 32px
+
+@media (max-width: 599px)
+  .aud-pagina
+    padding 6px 4px 24px
+
+// Targeta principal de cada pantalla (una per pagina): mateixa amplada a totes
+.aud-targeta
+  width 100%
+  max-width 1040px
+  margin-bottom 16px
+  border-radius 12px
+  overflow hidden
+  box-shadow 0 1px 3px rgba(16, 24, 40, .08), 0 1px 2px rgba(16, 24, 40, .04)
+
+// Subapartats (q-card dins de la targeta): sense ombra, separats per l'espai i el titol
+.aud-targeta .q-card
+  box-shadow none
+  border-radius 0
+  margin 0 12px 14px
+
+.aud-targeta .q-card .q-card
+  margin 0 0 10px
+
+.aud-targeta .q-card__section--vert
+  padding 2px 4px
+
+@media (max-width: 599px)
+  .aud-targeta .q-card
+    margin 0 6px 12px
+
+// ---------------------------------------------------------------- titols
+.aud-titol__fila
+  display flex
+  align-items center
+  flex-wrap wrap
+  min-height 36px
+
+.aud-titol__text
+  line-height 1.25
+
+.aud-titol__accions
+  display flex
+  align-items center
+  margin-left 8px
+
+.aud-titol__comptador
+  font-size .85rem
+  font-weight 500
+  opacity .8
+
+.aud-titol1
+  background $vermell-titol
+  color #fff
+  padding 10px 16px
+  margin-bottom 12px
+  font-size 1.2rem
+  font-weight 500
+  letter-spacing .2px
+
+.aud-titol2
+  background #fdeeec
+  color darken($vermell-titol, 10%)
+  border-left 4px solid $vermell-titol
+  border-radius 6px
+  padding 4px 10px
+  margin 4px 0 6px
+  font-size 1rem
+  font-weight 600
+
+.aud-titol-rack
+  background #fff3e0
+  color #b45309
+  border-left 4px solid #f59e0b
+  border-radius 6px
+  padding 6px 10px
+  margin 4px 0 6px
+  font-size .95rem
+  font-weight 600
+
+// Quasar treu vores i radis als fills directs de q-card (.q-card > div): es recuperen
+.aud-pagina .q-card > .aud-titol2
+  border-left 4px solid $vermell-titol
+  border-radius 6px
+
+.aud-pagina .q-card > .aud-titol-rack
+  border-left 4px solid #f59e0b
+  border-radius 6px
+
+// Botons de la capçalera (Frases...)
+.aud-titol__accions .q-btn
+  font-size 12px
+
+.aud-titol__accions .q-btn .q-btn__wrapper
+  padding 2px 10px
+  min-height 26px
+
+// Racks (expansion items de la sala de comunicacions)
+.aud-racks
+  background #f8f9fb
+  border-radius 8px
+
+.aud-rack
+  background #fff
+  border 1px solid $vora-suau
+  border-radius 8px
+  overflow hidden
+
+.aud-rack__capcalera
+  background #fff7e6
+
+// ---------------------------------------------------------------- files de formulari
+.aud-fila
+  padding 6px 8px
+  min-height 44px
+  border-bottom 1px solid $vora-suau
+
+.aud-fila:last-child
+  border-bottom none
+
+.aud-fila:hover
+  background #fafbfc
+
+.aud-fila__etiqueta
+  padding-right 12px
+  font-size .82rem
+  font-weight 500
+  color $text-etiqueta
+  letter-spacing .2px
+
+.aud-fila.text-grey .aud-fila__etiqueta
+  color #9aa3ae
+
+.aud-fila__ajuda
+  cursor pointer
+  margin-right 4px
+  vertical-align -2px
+
+.aud-fila .q-radio
+  margin-top 2px
+  margin-bottom 2px
+
+.aud-fila__obs
+  min-width 160px
+
+.aud-check
+  margin 3px 12px 3px 0
+
+@media (max-width: 599px)
+  .aud-fila
+    padding 6px 4px
+  .aud-fila__etiqueta
+    padding-bottom 4px
+
+// Camps de text: mes discrets i arrodonits
+.aud-fila .q-field--filled .q-field__control
+  border-radius 6px
+
+.aud-fila .q-field--dense .q-field__control,
+.aud-fila .q-field--dense .q-field__marginal
+  min-height 36px
+
+// ---------------------------------------------------------------- llistat d'auditories
+.aud-taula
+  max-width 1040px
+  margin 0 auto
+  border-radius 12px
+  box-shadow 0 1px 3px rgba(16, 24, 40, .08), 0 1px 2px rgba(16, 24, 40, .04)
+
+.aud-taula .q-table__title
+  font-size 1.15rem
+  font-weight 600
+
+.aud-taula thead th
+  font-weight 600
+  color $text-etiqueta
+
+// Llista de caselles (Acciones de mejora): diverses columnes si hi ha amplada
+.aud-caselles
+  display grid
+  grid-template-columns repeat(auto-fill, minmax(300px, 1fr))
+  column-gap 16px
+  align-content start
+  align-items center

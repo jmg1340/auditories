@@ -1,6 +1,6 @@
 <template>
   <q-layout view="lHh Lpr lff">
-    <q-header elevated class="bg-cyan-10 shadow-5">
+    <q-header class="aud-header">
       <q-toolbar>
 
         <q-btn
@@ -35,22 +35,21 @@
       </q-toolbar>
 
       <q-tabs
-      dense 
-      align="left"
-      class="bg-blue-grey-11 text-black shadow-2"
-      indicator-color="light-green-11"
-			narrow-indicator
-      active-color="light-green-11"
-			active-bg-color="green-10"
-			>
-        <q-route-tab class="clTabs" to="/auditoria/informacio" label="Info" />
-        <q-route-tab class="clTabs" to="/auditoria/instalacions1" label="Instal. 1" />
-        <q-route-tab class="clTabs" to="/auditoria/instalacions2" label="Instal. 2" />
-        <q-route-tab class="clTabs" to="/auditoria/cu" label="CU" />
-        <q-route-tab class="clTabs" to="/auditoria/seguretat" label="Seguridad" />
-        <q-route-tab class="clTabs" to="/auditoria/formacio" label="Formación" />
-        <q-route-tab class="clTabs" to="/auditoria/valoracions" label="Valoraciones" />
-        <q-route-tab class="clTabs" to="/auditoria/accionsMillora" label="Acciones Mejora" />
+        dense
+        no-caps
+        align="left"
+        class="aud-tabs"
+        indicator-color="white"
+        mobile-arrows
+      >
+        <q-route-tab to="/auditoria/informacio" label="Info" />
+        <q-route-tab to="/auditoria/instalacions1" label="Instal. 1" />
+        <q-route-tab to="/auditoria/instalacions2" label="Instal. 2" />
+        <q-route-tab to="/auditoria/cu" label="CU" />
+        <q-route-tab to="/auditoria/seguretat" label="Seguridad" />
+        <q-route-tab to="/auditoria/formacio" label="Formación" />
+        <q-route-tab to="/auditoria/valoracions" label="Valoraciones" />
+        <q-route-tab to="/auditoria/accionsMillora" label="Acciones Mejora" />
       </q-tabs>
 
 
@@ -61,7 +60,7 @@
       v-model="leftDrawerOpen"
       show-if-above
       bordered
-      content-class="bg-grey-2"
+      content-class="bg-white aud-drawer"
 
     >
       <q-list>
@@ -78,7 +77,6 @@
           </q-item-section>
         </q-item>
  -->
-        <q-separator color="grey-9" />
 
         <q-item to="/">
           <q-item-section avatar>
@@ -90,7 +88,6 @@
           </q-item-section>
         </q-item>
 
-        <q-separator color="grey-9" />
 
         <!-- <q-item to="/auditoria/pdf"> -->
         <!-- <q-item clickable @click="generarPDF">
@@ -112,7 +109,6 @@
           </q-item-section>
         </q-item>
 
-        <q-separator color="grey-9" />
 
         <q-item to="/auditoria/frases">
           <q-item-section avatar>
@@ -124,13 +120,12 @@
           </q-item-section>
         </q-item>
 
-        <q-separator color="grey-9" />
 
 
       </q-list>
     </q-drawer>
 
-    <q-page-container>
+    <q-page-container class="aud-pagina">
       <!-- Nomes es pinta el formulari quan hi ha una auditoria activa (despres de recarregar, cal recuperar-la) -->
       <router-view v-if="objAuditoria" />
       <div v-else class="q-pa-xl text-center text-grey-7">Cargando la auditoría...</div>
@@ -242,13 +237,5 @@ export default {
 }
 </script>
 
-<style scope>
-	.clTabs {
-		border: 1px solid grey;
-		border-radius: 5px;
-
-background: rgb(172, 245, 191);
-/* background: radial-gradient(circle, rgba(2,62,18,1) 0%, rgba(0,0,0,1) 100%, rgba(18,3,107,1) 100%); */
-
-}
+<style>
 </style>

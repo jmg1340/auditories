@@ -49,6 +49,13 @@ Les auditories antigues es completen amb els camps nous en importar-les ([src/js
 - Enviament en segon pla amb cua a IndexedDB i reintents: [src/boot/cuaFotos.js](src/boot/cuaFotos.js) (`$cuaFotos`), reducció a [src/js/reduirImatge.js](src/js/reduirImatge.js), UI a `components/fotos.vue` i `components/cuaFotos.vue`.
 - Exportar/Importar en `.zip` (JSZip) porta el JSON i les fotos; en importar com a còpia s'assigna un `uidAuditoria` nou.
 
+## Estils
+
+- Els estils comuns són a [src/css/app.styl](src/css/app.styl), amb classes `aud-*`: `aud-targeta` (targeta exterior de cada pàgina, la mateixa amplada a totes), `aud-fila` / `aud-fila__etiqueta` (files dels `input*`), `aud-titol1` / `aud-titol2` / `aud-titol-rack` i `aud-pagina` (el `q-page-container` d'`AuditoriaLayout`). Color principal: `$primary` a `quasar.variables.styl`.
+- `cmp_Titol1` i `cmp_Titol2` tenen un slot que es pinta a la dreta de la capçalera: els botons «Frases» i similars hi van dins, no en una fila a part.
+- Les files dels `input*` fan servir `col-12 col-sm-4 col-md-3` per a l'etiqueta: en mòbil l'etiqueta va a sobre dels controls.
+- `<style scope>` (sense la «d») **no** és scoped: l'estil és global. Quasar treu vores i radis als fills directes de `q-card` (`.q-card > div`); per recuperar-los cal més especificitat (vegeu `app.styl`).
+
 ## Convencions
 
 - Interfície en **castellà**; codi, comentaris, commits i documentació en **català**.

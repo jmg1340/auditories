@@ -1,7 +1,7 @@
 <template>
 
 
-	<q-checkbox v-model="campTemplate" :label="etiqueta" color="black" dense class="q-ma-xs " />
+	<q-checkbox v-model="campTemplate" :label="etiqueta" color="primary" dense class="aud-check" />
 
 
 </template>

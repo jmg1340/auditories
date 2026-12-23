@@ -1,65 +1,50 @@
 <template>
 
-	<q-card-section
-		class="text-h6 bg-red-5 text-white q-mb-md" >
-			
+	<!-- Capçalera de subapartat. El slot (opcional) es pinta a la dreta: botons "Frases", etc. -->
+	<div class="aud-titol2">
+		<div class="aud-titol__fila">
 			<q-icon
 				v-if="help"
-				dense
 				name="info"
-				flat
-				rounded
-				@click="construirHelp(help)"
-				class="q-mr-xs"
+				size="xs"
+				class="cursor-pointer q-mr-xs"
 				color="blue-9"
+				@click="construirHelp(help)"
 			/>
-			
-			{{ titol }}
+
+			<div class="aud-titol__text">{{ titol }}</div>
 
 			<!-- Fotos de l'apartat (nomes si te l'atribut fotos="clau") -->
-			<cmp_fotos v-if="fotos" nomesBoto :clau="fotos" colorBoto="white" />
+			<cmp_fotos v-if="fotos" nomesBoto :clau="fotos" colorBoto="red-9" class="q-ml-xs" />
 
-			<span v-if="titol=='RACKS'" class="text-right">
-						 [ {{ numRacks }} / 3 ]
-		        <q-btn
-		          dense
-		          noCaps
-		          @click="afegirRack"
-		          class="col q-ml-md"
-		          color="blue-10"
-		        >
-		        	Añadir Rack
-		        </q-btn>
-<!--
-		        <q-btn
-		          dense
-		          round
-		          @click="eliminarRack"
-		          class="q-ml-md"
-		          color="blue-10"
-		        >
-		        	-
-		        </q-btn>
--->
+			<q-space />
 
-			</span>
+			<div v-if="titol=='RACKS'" class="row items-center no-wrap q-ml-sm">
+				<span class="aud-titol__comptador">{{ numRacks }} / 3</span>
+				<q-btn
+					dense
+					unelevated
+					no-caps
+					size="sm"
+					icon="add"
+					label="Añadir rack"
+					@click="afegirRack"
+					class="q-ml-sm q-px-sm"
+					color="primary"
+				/>
+			</div>
 
-			<cmp_fotos v-if="fotos" nomesMiniatures :clau="fotos" />
+			<div v-if="$slots.default" class="aud-titol__accions"><slot /></div>
+		</div>
 
-			<q-dialog v-model="alertaHelp">
-				<cmp_frasesHelp  :arrFrases="arrFrases" />
-			</q-dialog>
+		<cmp_fotos v-if="fotos" nomesMiniatures :clau="fotos" />
 
-
-	</q-card-section>
+		<q-dialog v-model="alertaHelp">
+			<cmp_frasesHelp  :arrFrases="arrFrases" />
+		</q-dialog>
+	</div>
 
 </template>
-
-<style>
-	.borde {
-		border: 2px solid red;
-	}
-</style>
 
 <script>
 import cmp_frasesHelp from "../components/frasesHelp"

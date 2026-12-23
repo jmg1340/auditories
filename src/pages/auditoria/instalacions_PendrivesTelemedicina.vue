@@ -3,7 +3,7 @@
 	<div class="columns items-center q-mt-md">
 		<div class="row justify-center">
 
-			<q-card class="col-12 col-sm-8 q-pa-sm">
+			<q-card class="aud-targeta">
 				
 				<!-- <cmp_Titol1 titol="Pendrives y Telemedicina" /> -->
 				
@@ -12,15 +12,17 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 				
-					<cmp_Titol2 titol="Telemedicina" fotos="apartat__telemedicina" />
+					<cmp_Titol2 titol="Telemedicina" fotos="apartat__telemedicina">
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('instalaciones-telemedicina')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+					</cmp_Titol2>
 
 					
 					<q-card-section>
@@ -53,15 +55,17 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 				
-					<cmp_Titol2 titol="Lector CD/DVD externo" />
+					<cmp_Titol2 titol="Lector CD/DVD externo">
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('instalaciones-lectorCDExterno')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+					</cmp_Titol2>
 					
 					<q-card-section>
 
@@ -107,15 +111,17 @@
 
 				<!-- <q-card class="col-sm-6 col q-mb-md">
 				
-					<cmp_Titol2 titol="Pendrive BIOS" />
+					<cmp_Titol2 titol="Pendrive BIOS">
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('instalaciones-pendrive')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+					</cmp_Titol2>
 					
 					<q-card-section>
 

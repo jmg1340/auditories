@@ -4,7 +4,7 @@
 		<div class="row justify-center">
 			<!-- SALA DE COMUNICACIONES -->
 
-			<q-card class="col-12 col-sm-8 q-pa-sm">
+			<q-card class="aud-targeta">
 				
 				<!-- <div class="col text-h5 text-white bg-red-10 q-pa-md q-mb-md"></div> -->
 				<cmp_Titol1 
@@ -84,15 +84,17 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Electricidad" />
+					<cmp_Titol2 titol="Electricidad">
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('AreaTrabajo-electricidad')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+					</cmp_Titol2>
 				
 					<q-card-section>
 						<cmp_inputOpcionsUnicaResposta 

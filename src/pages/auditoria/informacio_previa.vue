@@ -5,7 +5,7 @@
 		<div class="row justify-center">
 
 
-			<q-card class="col-sm-10 col q-pa-sm">
+			<q-card class="aud-targeta">
 				
 				<!-- INFOMACIO PREVIA -->
 				<!-- <cmp_Titol1 titol="Informació centre" /> -->

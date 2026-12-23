@@ -1,7 +1,7 @@
 <template>
   <div class="columns items-center q-mt-md">
     <div class="row justify-center">
-      <q-card class="col-12 col-sm-8 q-pa-sm">
+      <q-card class="aud-targeta">
         <cmp_Titol1 titol="LAN" />
 
         <!-- EQUIPOS -->
@@ -43,16 +43,19 @@
         <!-- SWITCHS -->
 
         <q-card class="col-sm-6 col q-mb-md">
-          <cmp_Titol2 titol="Switchs" />
+          <cmp_Titol2 titol="Switchs">
 
           <q-btn
             dense
             noCaps
             label="Frases"
             @click="construirFrases('LAN-switchs')"
-            class="col q-ml-md"
-            color="grey-9"
+            outline
+            size="sm"
+            color="grey-8"
           />
+
+          </cmp_Titol2>
 
           <q-card-section>
             <cmp_inputSiNo
@@ -78,15 +81,17 @@
         <!-- CLIMATIZACION -->
 
         <q-card class="col-sm-6 col q-mb-md">
-          <cmp_Titol2 titol="Climatización	" />
+          <cmp_Titol2 titol="Climatización	">
           <q-btn
             dense
             noCaps
             label="Frases"
             @click="construirFrases('LAN-climatizacion')"
-            class="col q-ml-md"
-            color="grey-9"
+            outline
+            size="sm"
+            color="grey-8"
           />
+          </cmp_Titol2>
 
           <q-card-section>
             <cmp_inputSiNo
@@ -131,16 +136,19 @@
         <!-- WIFI AP -->
 
         <q-card class="col-sm-6 col q-mb-md">
-          <cmp_Titol2 titol="APs Wifi" fotos="apartat__LAN__APsWifi" />
+          <cmp_Titol2 titol="APs Wifi" fotos="apartat__LAN__APsWifi">
 
           <q-btn
             dense
             noCaps
             label="Frases"
             @click="construirFrases('LAN-APs')"
-            class="col q-ml-md"
-            color="grey-9"
+            outline
+            size="sm"
+            color="grey-8"
           />
+
+          </cmp_Titol2>
 
           <q-card-section>
             <cmp_inputText

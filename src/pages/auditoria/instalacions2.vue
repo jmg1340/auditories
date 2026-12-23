@@ -17,9 +17,6 @@
 </template>
 
 <style>
-	.jmg_bordeInferior {
-		border-bottom: 2px dotted grey;
-	}
 </style>
 
 <script>

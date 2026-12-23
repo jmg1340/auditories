@@ -1,23 +1,20 @@
 <template>
 
-	<div class="row items-center q-py-sm q-px-sm jmg_bordeInferior" :class="{'text-grey': deshabilitat}">
+	<div class="row items-center aud-fila" :class="{'text-grey': deshabilitat}">
 		
-		<q-icon
-			v-if="help"
-			dense
-			name="info"
-			flat
-			rounded
-			@click="construirHelp(help)"
-			class="col-auto q-mr-xs"
-			color="blue-9"
-		/>
-		
-		<div class="col-4 q-pr-sm text-left text-caption">
+		<div class="col-12 col-sm-4 col-md-3 aud-fila__etiqueta">
+			<q-icon
+				v-if="help"
+				name="info"
+				size="xs"
+				class="aud-fila__ajuda"
+				color="blue-9"
+				@click="construirHelp(help)"
+			/>
 			{{ etiqueta }}
 		</div>
-		<div class="col-7">
-			<q-input v-model="campTemplate" dense bg-color="brown-2" color="red-10" autogrow filled class="text-caption " :disable="deshabilitat" />
+		<div class="col-12 col-sm aud-fila__control">
+			<q-input v-model="campTemplate" dense bg-color="blue-grey-1" color="primary" autogrow filled :disable="deshabilitat" />
 		</div>
 	
 	

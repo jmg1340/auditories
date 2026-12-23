@@ -1,6 +1,6 @@
 <template>
   <q-layout view="lHh Lpr lff">
-    <q-header elevated class="bg-indigo-10">
+    <q-header class="aud-header">
       <q-toolbar>
 
         <q-btn
@@ -13,7 +13,7 @@
           <q-icon name="menu" />
         </q-btn>
 
-        <q-toolbar-title class="titol">
+        <q-toolbar-title>
           Auditorías CCAA Asepeyo
         </q-toolbar-title>
 
@@ -41,13 +41,12 @@
       v-model="leftDrawerOpen"
       show-if-above
       bordered
-      content-class="bg-grey-2"
+      content-class="bg-white aud-drawer"
 
     >
       <q-list>
         <q-item-label header>Opciones</q-item-label>
 
-        <q-separator color="red-10" />
 
         <q-item to="/">
           <q-item-section avatar>
@@ -59,7 +58,6 @@
           </q-item-section>
         </q-item>
 
-        <q-separator color="red-10" />
 
         <q-item to="/importar">
           <q-item-section avatar>
@@ -71,7 +69,6 @@
           </q-item-section>
         </q-item>
 
-        <q-separator color="red-10" />
         <q-item to="/exportar">
           <q-item-section avatar>
             <q-icon name="import_export" />
@@ -82,7 +79,6 @@
           </q-item-section>
         </q-item>
 
-        <q-separator color="red-10" />
         <q-item to="/apunts">
           <q-item-section avatar>
             <q-icon name="description" />
@@ -93,7 +89,6 @@
           </q-item-section>
         </q-item>
 
-        <q-separator color="red-10" />
 <!--
         <q-item to="/carregarAuditoria">
           <q-item-section avatar>
@@ -105,7 +100,6 @@
           </q-item-section>
         </q-item>
 
-        <q-separator color="red-10" />
  -->
 <!--
         <q-item to="/proves">
@@ -118,7 +112,6 @@
           </q-item-section>
         </q-item>
 
-        <q-separator color="red-10" />
  -->
 
       </q-list>
@@ -160,19 +153,5 @@ export default {
 }
 </script>
 
-<style scoped>
-
-	.titol {
-/* color: #4400ff; */
-/* background: #e8e8e8; */
-text-shadow: 3px 5px 2px #a8a8a8;
-
-
-
-
-	}
-
-
-
-
+<style>
 </style>

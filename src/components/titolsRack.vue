@@ -1,17 +1,10 @@
 <template>
 
-	<q-card-section 
-		class="text-h6 bg-orange-5 text-white " >
-			Rack {{numRack}} - {{ titol }}
-	</q-card-section>
+	<div class="aud-titol-rack">
+		Rack {{numRack}} · {{ titol }}
+	</div>
 
 </template>
-
-<style>
-	.borde {
-		border: 2px solid red;
-	}
-</style>
 
 <script>
 export default {

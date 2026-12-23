@@ -1,21 +1,19 @@
 <template>
 
-	<div class="row items-center q-py-md q-px-sm jmg_bordeInferior">
-		<q-icon
-			v-if="help"
-			dense
-			name="info"
-			flat
-			rounded
-			@click="construirHelp(help)"
-			class="col-auto q-mr-xs"
-			color="blue-9"
-		/>
+	<div class="row items-center aud-fila">
 		
-		<div class="col-4 q-pr-sm text-left">
+		<div class="col-12 col-sm-4 col-md-3 aud-fila__etiqueta">
+			<q-icon
+				v-if="help"
+				name="info"
+				size="xs"
+				class="aud-fila__ajuda"
+				color="blue-9"
+				@click="construirHelp(help)"
+			/>
 			{{ etiqueta}}
 		</div>
-		<div class="col-7" >
+		<div class="col-12 col-sm aud-fila__control">
 			<!-- <div class="col-8" > -->
 				<cmp_checkbox v-for="(objProps, index) in arrObjsCmpChckbx"
 					:key="objProps.arrCamp.join('_')+index"

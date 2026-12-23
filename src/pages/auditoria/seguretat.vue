@@ -3,7 +3,7 @@
 	<div class="columns items-center q-mt-md">
 		<div class="row justify-center">
 
-			<q-card class="col-12 col-sm-8 q-pa-sm">
+			<q-card class="aud-targeta">
 
 				<cmp_Titol1 titol="Seguridad de la información" />
 
@@ -12,16 +12,19 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Destruccion de documentos" fotos="apartat__seguretat__destruccioDocuments" />
+					<cmp_Titol2 titol="Destruccion de documentos" fotos="apartat__seguretat__destruccioDocuments">
 
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('seguridad-destruccion')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+
+					</cmp_Titol2>
 
 					<q-card-section>
 
@@ -65,16 +68,19 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Orientación pantallas" fotos="apartat__seguretat__orientacioPantalles" />
+					<cmp_Titol2 titol="Orientación pantallas" fotos="apartat__seguretat__orientacioPantalles">
 					
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('seguridad-orientacionPantallas')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+					
+					</cmp_Titol2>
 
 					<q-card-section>
 
@@ -100,15 +106,17 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Acceso al centro" />
+					<cmp_Titol2 titol="Acceso al centro">
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('seguridad-controlAcceso')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+					</cmp_Titol2>
 
 					<q-card-section>
 
@@ -183,15 +191,17 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Seguridad fisica y del entorno" />
+					<cmp_Titol2 titol="Seguridad fisica y del entorno">
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('seguridad-seguridadFisicaEntorno')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+					</cmp_Titol2>
 
 					<q-card-section>
 
@@ -222,15 +232,17 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Carteleria LOPD" fotos="apartat__seguretat__cartelleriaLOPD" />
+					<cmp_Titol2 titol="Carteleria LOPD" fotos="apartat__seguretat__cartelleriaLOPD">
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('seguridad-carteleria')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+					</cmp_Titol2>
 
 					<q-card-section>
 
@@ -254,15 +266,17 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Mesas limpias" fotos="apartat__seguretat__mesesNetes" />
+					<cmp_Titol2 titol="Mesas limpias" fotos="apartat__seguretat__mesesNetes">
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('seguridad-mesasLimpias')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+					</cmp_Titol2>
 
 					<q-card-section>
 
@@ -298,15 +312,17 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Videovigilancia" fotos="apartat__seguretat__videovigilancia" />
+					<cmp_Titol2 titol="Videovigilancia" fotos="apartat__seguretat__videovigilancia">
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('seguridad-videovigilancia')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+					</cmp_Titol2>
 
 					<q-card-section>
 						<cmp_inputSiNoObsrv
@@ -372,15 +388,17 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Gestión de activos" />
+					<cmp_Titol2 titol="Gestión de activos">
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('seguridad-gestionActivos')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+					</cmp_Titol2>
 
 					<q-card-section>
 
@@ -421,16 +439,19 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Seguridad de las operaciones (continuidad negocio)" />
+					<cmp_Titol2 titol="Seguridad de las operaciones (continuidad negocio)">
 
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('seguridad-seguridadOperaciones')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+
+					</cmp_Titol2>
 
 					<q-card-section>
 
@@ -493,16 +514,19 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Seguridad de las comunicaciones" />
+					<cmp_Titol2 titol="Seguridad de las comunicaciones">
 
 					<q-btn
 						dense
 						noCaps
 						label="Frases"
 						@click="construirFrases('seguridad-seguridadComunicaciones')"
-						class="col q-ml-md"
-						color="grey-9"
+						outline
+						size="sm"
+						color="grey-8"
 					/>
+
+					</cmp_Titol2>
 
 					<q-card-section>
 
