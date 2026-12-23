@@ -24,7 +24,7 @@ Shell per defecte: PowerShell. Els scripts de `package.json` fan servir `NODE_OP
 
 **Dues parts:**
 - Frontend SPA a `src/` (compilat a `dist/spa`).
-- [servidor/server.js](servidor/server.js): Node pur (`http`, `fs`, `path`, `os`, sense dependències, compatible amb Node 16). Serveix `dist/spa` i l'API: `GET/PUT /api/auditories` (desa `dades/auditories.json` via fitxer temporal + rename, amb còpia `.bak`) i `/api/fotos` + `/fotos/...`. `dades/` és al `.gitignore` (dades reals, no tocar).
+- [servidor/server.js](servidor/server.js): Node pur (`http`, `fs`, `path`, `os`, sense dependències, compatible amb Node 16). Serveix `dist/spa` i l'API: `GET/PUT /api/auditories` (desa `dades/auditories.json` via fitxer temporal + rename, amb còpia `.bak`) `/api/fotos` + `/fotos/...` i `GET /api/xarxa` (IP actuals del portàtil, per al QR «Abrir en el móvil» de [src/components/qrMobil.vue](src/components/qrMobil.vue)). Un canvi a `server.js` no té efecte fins que es reinicia el procés de PM2. `dades/` és al `.gitignore` (dades reals, no tocar).
 
 **Estat (Vuex, mòdul `mAuditoria` a `src/store/modul-auditoria/`):**
 - `state.auditories` és un array; `state.indexArrAuditories` és l'auditoria activa. Cada auditoria nova és una còpia profunda de `_plantillaAuditoria.js`; cada rack, de `_plantillaRack.js`.

@@ -113,6 +113,7 @@ La ruta de carpetes **és** l'associació amb la pregunta. La foto **no** es des
 | `DELETE /api/fotos?auditoria=U&clau=K&nom=N` | Esborra una foto |
 | `DELETE /api/fotos?auditoria=U` | Mou totes les fotos de l'auditoria a `fotos_eliminades/` |
 | `GET /fotos/U/K/N` | Serveix la imatge |
+| `GET /api/xarxa` | Adreces IPv4 del portàtil en aquest moment: `{ port, adreces: [{ adreca, interficie, url }] }`, la més probable (wifi/LAN) primer. La fa servir el QR «Abrir en el móvil» |
 
 Els noms es validen (`[A-Za-z0-9_-]`, i `.jpg` per al nom), i el servidor només accepta JPEG.
 

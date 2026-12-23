@@ -20,6 +20,9 @@
         <!-- Fotos pendents d'enviar (nomes es veu si n'hi ha) -->
         <cmp_cuaFotos />
 
+        <!-- Pantalla completa (nomes al mobil) -->
+        <cmp_botoPantallaCompleta />
+
         <!-- <div>Quasar v{{ $q.version }}</div> -->
         <q-btn
           flat
@@ -89,6 +92,17 @@
           </q-item-section>
         </q-item>
 
+        <!-- Codi QR amb l'adreca de l'app a la xarxa (per obrir-la al mobil) -->
+        <q-item clickable @click="qrMobil = true">
+          <q-item-section avatar>
+            <q-icon name="smartphone" />
+          </q-item-section>
+          <q-item-section>
+            <q-item-label>Abrir en el móvil</q-item-label>
+            <q-item-label caption>Código QR con la dirección de la app</q-item-label>
+          </q-item-section>
+        </q-item>
+
 <!--
         <q-item to="/carregarAuditoria">
           <q-item-section avatar>
@@ -120,6 +134,8 @@
 
 
 
+    <cmp_qrMobil v-model="qrMobil" />
+
     <q-page-container>
       <router-view />
     </q-page-container>
@@ -130,13 +146,16 @@
 import { openURL } from 'quasar'
 import { desarAuditories } from "../js/desarAuditories"
 import cmp_cuaFotos from "../components/cuaFotos"
+import cmp_qrMobil from "../components/qrMobil"
+import cmp_botoPantallaCompleta from "../components/botoPantallaCompleta"
 
 export default {
   name: 'MyLayout',
-  components: { cmp_cuaFotos },
+  components: { cmp_cuaFotos, cmp_qrMobil, cmp_botoPantallaCompleta },
   data () {
     return {
-      leftDrawerOpen: false
+      leftDrawerOpen: false,
+      qrMobil: false
     }
   },
   methods: {

@@ -233,3 +233,14 @@ body
   column-gap 16px
   align-content start
   align-items center
+
+.aud-taula__fila
+  cursor pointer
+
+.aud-taula__fila:hover
+  background rgba($primary, .06)
+
+// Mobil amb el teclat obert: espai extra al final perque l'ultim camp del formulari es pugui
+// desplaçar per sobre del teclat (src/js/teclatMobil.js)
+body.teclat-obert #q-app
+  padding-bottom 60vh

@@ -13,7 +13,7 @@
 				round
 				dense
 				flat
-				size="sm"
+				size="md"
 				icon="photo_camera"
 				:color="colorBoto || 'blue-10'"
 				:loading="processant"

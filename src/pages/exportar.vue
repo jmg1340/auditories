@@ -1,37 +1,48 @@
 <template>
   <q-page class="q-pa-md q-gutter-md">
-    <div class="column text-center q-mb-lg text-h5">EXPORTAR</div>
+    <div class="column text-center q-mb-lg text-h5">{{ modeUnaAuditoria ? 'EXPORTAR AUDITORÍA' : 'EXPORTAR' }}</div>
+
+    <!-- Opcio "Exportar esta auditoría" (/exportar?auditoria=<uid>): nomes l'auditoria activa, sense desplegable -->
+    <q-card v-if="modeUnaAuditoria" class="q-pa-md">
+      <div v-if="hiHaSeleccio" class="row items-center no-wrap">
+        <q-icon name="assignment" size="md" color="primary" class="q-mr-md" />
+        <div>
+          <div class="text-subtitle1 text-weight-bold">{{ etiquetaAuditoria(arrAuditories[parseInt(index)]) }}</div>
+          <div class="text-caption text-grey-7">Solo se exporta esta auditoría</div>
+        </div>
+      </div>
+      <div v-else-if="auditoriaNoTrobada" class="text-negative">
+        <q-icon name="error_outline" class="q-mr-xs" />No se ha encontrado la auditoría seleccionada.
+      </div>
+      <div v-else class="text-grey-7">
+        <q-spinner class="q-mr-sm" />Cargando la auditoría...
+      </div>
+    </q-card>
 
     <q-card class="row justify-around items-center q-pa-md bg-orange-1">
       <div class="column items-center">
-        <q-btn dense @click="exportar" noCaps class="q-ml-sm" color="blue-10" :loading="exportant" :disable="exportant">EXPORTAR {{ hiHaSeleccio ? 'auditoría' : 'auditorías' }} a '{{ nomFitxerFinal }}'</q-btn>
+        <q-btn dense @click="exportar" noCaps class="q-ml-sm" color="blue-10" :loading="exportant" :disable="exportant || senseAuditoria">EXPORTAR {{ hiHaSeleccio || modeUnaAuditoria ? 'auditoría' : 'auditorías' }} a '{{ nomFitxerFinal }}'</q-btn>
         <!-- Amb fotos: .zip amb el JSON i les fotos del servidor (fotos/<uidAuditoria>/<clau>/<nom>.jpg) -->
         <q-checkbox v-model="incloureFotos" dense label="Incluir fotos (.zip)" class="q-mt-sm" :disable="exportant" />
         <div v-if="progres" class="text-caption text-grey-8 q-mt-xs">{{ progres }}</div>
       </div>
-      <q-btn dense @click="copiar" noCaps class color="blue-10">COPIAR auditorías a portapapeles</q-btn>
+      <q-btn dense @click="copiar" noCaps class color="blue-10" :disable="senseAuditoria">COPIAR {{ hiHaSeleccio || modeUnaAuditoria ? 'auditoría' : 'auditorías' }} a portapapeles</q-btn>
     </q-card>
 
-    <!-- <div class="column q-gutter-md"> -->
-
+    <!-- Dades JSON que s'exporten. El desplegable nomes surt a l'opcio "Exportar" del menu general -->
     <q-card>
-      <q-card-section class="text-h6 text-bold">
-        Mostrar datos pelados
-      </q-card-section>
       <q-card-section>
-        <q-select dense  standout v-model="index"
-          :options="opcionsDesplegable" 
+        <q-select v-if="!modeUnaAuditoria" dense standout v-model="index"
+          :options="opcionsDesplegable"
           option-value="valor"
           option-label="etiqueta"
           emit-value
           map-options
           label="Seleccionar auditoría" />
 
-        <pre>{{ dades }}</pre>   
+        <pre v-if="!senseAuditoria">{{ dades }}</pre>
       </q-card-section>
     </q-card>
-
-    <!-- </div> -->
   </q-page>
 </template>
 
@@ -42,11 +53,32 @@
 import { copyToClipboard } from "quasar";
 import { exportFile } from "quasar";
 import JSZip from "jszip";
+import { carregarAuditories } from "../js/carregarAuditories";
 
 export default {
   name: "PageExportar",
 
   created() {},
+
+  watch: {
+    // /exportar?auditoria=<uid> (opcio "Exportar esta auditoría" del menu de l'auditoria):
+    // es preselecciona aquesta auditoria. Si s'ha recarregat la pagina, primer es carreguen les auditories.
+    // Sense el parametre (opcio "Exportar" del menu general) es torna a "todas las auditorias":
+    // Vue reaprofita la pagina quan nomes canvia la query, per aixo es vigila la ruta i no n'hi ha prou amb created().
+    "$route.query.auditoria": {
+      immediate: true,
+      handler(uid) {
+        this.auditoriaNoTrobada = false;
+        this.index = "";
+        if (!uid) return;
+        carregarAuditories(this).then(() => {
+          const index = this.arrAuditories.findIndex((a) => a && a.uidAuditoria === uid);
+          if (index >= 0) this.index = index;
+          else this.auditoriaNoTrobada = true;
+        });
+      }
+    }
+  },
 
   data() {
     return {
@@ -54,6 +86,7 @@ export default {
       incloureFotos: true,
       exportant: false,
       progres: "",
+      auditoriaNoTrobada: false,
       // esJSONstringify: false,
       dadesImportacio: ""
     };
@@ -61,7 +94,8 @@ export default {
 
   methods: {
     copiar: function() {
-      copyToClipboard(this.dades)
+      // dades es un objecte (o una llista): es copia com a JSON, igual que el fitxer exportat
+      copyToClipboard(JSON.stringify(this.dades, null, 2))
         .then(() => {
           this.$q.notify({
             color: "green-10",
@@ -162,6 +196,14 @@ export default {
       })
     },
 
+    // "Centre  —  data". Nom del centre i data son a dadesCentre (les auditories antigues, v13, els tenien al primer nivell)
+    etiquetaAuditoria: function(auditoria) {
+      const dades = auditoria.dadesCentre || {}
+      const nomCentre = dades.nomCentre || auditoria.nomCentre || "(sin nombre)"
+      const data = dades.data || auditoria.data
+      return nomCentre + (data ? "  —  " + data : "")
+    },
+
     desarFitxer: function(nom, dades, tipus) {
       const status = exportFile(nom, dades, tipus);
       if (status !== true) {
@@ -177,6 +219,17 @@ export default {
   computed: {
 		arrAuditories: function(){
 			return this.$store.state.mAuditoria.auditories
+		},
+
+		// Opcio "Exportar esta auditoría" del menu de l'auditoria: nomes aquella, sense poder-ne triar d'altres
+		modeUnaAuditoria: function() {
+			return !!this.$route.query.auditoria
+		},
+
+		// En mode d'una sola auditoria, mentre no s'ha trobat (o si no existeix) no es pot exportar ni copiar:
+		// amb index "" s'exportarien totes
+		senseAuditoria: function() {
+			return this.modeUnaAuditoria && !this.hiHaSeleccio
 		},
 
 		// Hi ha una auditoria concreta seleccionada al desplegable ("todas las auditorias" es "")
@@ -226,16 +279,10 @@ export default {
 		
 		opcionsDesplegable: function() {
 			
-			let arrDespl = this.arrAuditories.map( function(element, index, array){
-				// Nom del centre i data son a dadesCentre (les auditories antigues, v13, els tenien al primer nivell)
-				const dades = element.dadesCentre || {}
-				const nomCentre = dades.nomCentre || element.nomCentre || "(sin nombre)"
-				const data = dades.data || element.data
-				return {
-					etiqueta: nomCentre + (data ? "  —  " + data : ""),
-					valor: index
-				}
-			})
+			let arrDespl = this.arrAuditories.map( (element, index) => ({
+				etiqueta: this.etiquetaAuditoria(element),
+				valor: index
+			}))
 
 			arrDespl.unshift({etiqueta: "todas las auditorias", valor: ""})
 			return arrDespl

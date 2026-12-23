@@ -10,6 +10,8 @@
 //     DELETE /api/fotos?auditoria=U&clau=K&nom=N -> esborra una foto
 //     DELETE /api/fotos?auditoria=U             -> mou totes les fotos a dades/fotos_eliminades/
 //     GET    /fotos/<U>/<K>/<N>                  -> la imatge
+// - Adreces de xarxa del portatil en aquest moment (per al codi QR que obre l'app al mobil):
+//     GET    /api/xarxa                          -> { port, adreces: [{ adreca, interficie, url }, ...] }
 // Nomes fa servir moduls de Node (sense dependencies).
 
 const http = require("http")
@@ -273,6 +275,34 @@ function servirFitxer(res, rutaUrl) {
 	})
 }
 
+// ---------- XARXA ----------
+
+// Adreces IPv4 del portatil (es calculen a cada peticio: la IP pot canviar si es canvia de xarxa).
+// Primer les que mes probablement son la wifi/LAN on hi ha el mobil; les d'adaptadors virtuals (VPN, WSL, VirtualBox...) al final.
+function adrecesXarxa() {
+	const interficies = os.networkInterfaces()
+	const virtual = /vethernet|virtual|vmware|vbox|wsl|hyper-v|docker|loopback|tailscale|zerotier|vpn|tap|tun/i
+	const puntuacio = (adr, nom) => {
+		let p = 0
+		if (virtual.test(nom)) p -= 100
+		if (/wi-?fi|wlan|wireless/i.test(nom)) p += 20
+		if (/^192\.168\./.test(adr)) p += 10
+		else if (/^10\./.test(adr) || /^172\.(1[6-9]|2\d|3[01])\./.test(adr)) p += 5
+		if (/^169\.254\./.test(adr)) p -= 50 // sense DHCP
+		return p
+	}
+	const adreces = []
+	Object.keys(interficies).forEach((nom) => {
+		interficies[nom].forEach((adr) => {
+			if (adr.family === "IPv4" && !adr.internal) {
+				adreces.push({ adreca: adr.address, interficie: nom, url: "http://" + adr.address + ":" + PORT, p: puntuacio(adr.address, nom) })
+			}
+		})
+	})
+	adreces.sort((a, b) => b.p - a.p)
+	return adreces.map(({ adreca, interficie, url }) => ({ adreca, interficie, url }))
+}
+
 // ---------- SERVIDOR ----------
 
 const servidor = http.createServer((req, res) => {
@@ -286,6 +316,11 @@ const servidor = http.createServer((req, res) => {
 	}
 
 	if (rutaUrl === "/api/fotos") return apiFotos(req, res, url.searchParams)
+
+	if (rutaUrl === "/api/xarxa") {
+		if (req.method !== "GET") return enviarJSON(res, 405, { error: "Metode no permes" })
+		return enviarJSON(res, 200, { port: PORT, adreces: adrecesXarxa() })
+	}
 
 	if (req.method !== "GET" && req.method !== "HEAD") return enviarJSON(res, 405, { error: "Metode no permes" })
 
@@ -301,10 +336,5 @@ servidor.listen(PORT, "0.0.0.0", () => {
 	console.log("  Fotos: " + DIR_FOTOS)
 	console.log("  Adreces:")
 	console.log("    http://localhost:" + PORT)
-	const interficies = os.networkInterfaces()
-	Object.keys(interficies).forEach((nom) => {
-		interficies[nom].forEach((adr) => {
-			if (adr.family === "IPv4" && !adr.internal) console.log("    http://" + adr.address + ":" + PORT + "   (" + nom + ")")
-		})
-	})
+	adrecesXarxa().forEach((a) => console.log("    " + a.url + "   (" + a.interficie + ")"))
 })

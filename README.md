@@ -35,7 +35,7 @@ L'app té dues parts:
 | --- | --- |
 | Només un cop | A `C:\Users\1340\projectes\PM2\processos.config.js`, fer que l'entrada `Auditories_IA` arrenqui `servidor/server.js` en lloc de `serve`, i reiniciar-la (`pm2 delete` / `pm2 start` / `pm2 save`). Detalls a [servidor/README.md](servidor/README.md) |
 | Cada cop que canviï el codi de l'app | `npx quasar build`. No cal tocar PM2: el servidor llegeix `dist/spa` a cada petició |
-| Per fer-la servir | `http://localhost:3003` (portàtil) o `http://<IP-portàtil>:3003` (mòbil, a la mateixa wifi) |
+| Per fer-la servir | `http://localhost:3003` (portàtil) o `http://<IP-portàtil>:3003` (mòbil, a la mateixa wifi). Al mòbil, el més fàcil és escanejar el QR de l'opció **Abrir en el móvil** del menú |
 
 Compte:
 
@@ -43,6 +43,23 @@ Compte:
 - `npm run servidor` només serveix per provar el servidor sense PM2. Si PM2 ja és en marxa, falla perquè el port 3003 està ocupat.
 - Feu servir l'app sempre pel port 3003, també al portàtil. El `localStorage` de `quasar dev` (port 8080) és un altre, tot i que el proxy de `quasar.conf.js` també envia `/api` al servidor.
 - Abans de canviar de dispositiu, premeu **Guardar** al que esteu fent servir i recarregueu la pàgina a l'altre. Guanya l'últim que desa, i la versió anterior queda a `dades/auditories.bak.json`.
+
+## Obrir l'app al mòbil (QR)
+
+L'opció **Abrir en el móvil** del menú lateral (al llistat i dins de l'auditoria) mostra un codi QR amb l'adreça de l'app a la xarxa. En escanejar-lo amb la càmera del mòbil, s'obre l'app. El mòbil ha d'estar a la mateixa wifi que el portàtil.
+
+- La IP es demana al servidor del portàtil (`GET /api/xarxa`) **cada cop que s'obre el diàleg**: si el portàtil ha canviat de xarxa, el QR ja porta la IP nova.
+- Si el portàtil té més d'una xarxa (wifi, cable, VPN...), es poden triar. Primer surt la que més probablement és la wifi; les d'adaptadors virtuals (VPN, WSL, VirtualBox...) surten al final.
+- Cal que el servidor de PM2 s'hagi reiniciat després d'aquest canvi (`pm2 restart Auditories_IA`). Si no, el diàleg ho avisa: el servidor antic no té `/api/xarxa`.
+- El QR es genera al navegador amb la llibreria [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (`npm install`).
+
+### Pantalla completa al mòbil
+
+- Al mòbil, l'app passa a **pantalla completa al primer toc** (els navegadors no deixen fer-ho sense un gest de l'usuari). A l'ordinador no canvia res.
+- A la capçalera hi ha un botó per sortir-ne o tornar-hi. Si se'n surt amb aquest botó, l'app no hi torna sola fins que es torna a prémer (fins que es tanca la pestanya). Si se'n surt d'una altra manera (p. ex. amb el botó enrere d'Android), hi torna al toc següent.
+- **iPhone:** Safari no permet la pantalla completa en pàgines web. Per tenir-la, cal fer *Compartir → Añadir a pantalla de inicio* i obrir l'app des d'aquesta icona.
+- **Teclat:** quan s'edita un camp al mòbil, la pàgina es desplaça perquè el teclat no el tapi, també si és l'últim camp del formulari. Mentre el teclat és obert, s'afegeix espai al final de la pàgina ([src/js/teclatMobil.js](src/js/teclatMobil.js)).
+- Codi: [src/js/pantallaCompleta.js](src/js/pantallaCompleta.js), el botó [src/components/botoPantallaCompleta.vue](src/components/botoPantallaCompleta.vue), i els `meta` i el `manifest.json` de [src/index.template.html](src/index.template.html).
 
 ## Fotos de preguntes i apartats
 
@@ -71,13 +88,14 @@ Detalls (funcionament, API i com marcar-ne de noves): [servidor/README.md](servi
 
 ### Llistat d'auditories (`/`)
 
-Pantalla inicial. Carrega les auditories del servidor (`GET /api/auditories`). Si el servidor és buit o no respon, les carrega de `localStorage` (clau `keyArrAuditories`). Permet crear-ne una de nova, editar-la o eliminar-la. El menú lateral dona accés a:
+Pantalla inicial. Carrega les auditories del servidor (`GET /api/auditories`). Si el servidor és buit o no respon, les carrega de `localStorage` (clau `keyArrAuditories`). Permet crear-ne una de nova, obrir-la per editar-la (clicant-ne la fila) o eliminar-la (icona de la paperera). El menú lateral dona accés a:
 
 | Opció | Ruta | Què fa |
 | --- | --- | --- |
 | Importar | `/importar` | Seleccionar un fitxer `.json` exportat (de totes les auditories o d'una sola), completar-lo amb els camps nous de la plantilla i **afegir** les auditories a les existents o **substituir-les** totes (vegeu [Importar](#importar)). |
 | Exportar | `/exportar` | Mostra, copia o desa en un fitxer el JSON de totes les auditories o d'una sola (vegeu [Exportar](#exportar)). |
 | Apunts | `/apunts` | Notes generals per a l'auditor. |
+| Abrir en el móvil | (diàleg) | Mostra un codi QR amb l'adreça de l'app a la xarxa (`http://<IP-portàtil>:3003`), per obrir-la al mòbil escanejant-lo. Vegeu [Obrir l'app al mòbil (QR)](#obrir-lapp-al-mòbil-qr). |
 | Substituir auditoria | `/carregarAuditoria` | Reemplaça l'objecte d'una auditoria pel JSON enganxat. |
 | Proves | `/proves` | Pàgina de proves (desenvolupament). |
 
@@ -86,7 +104,7 @@ Pantalla inicial. Carrega les auditories del servidor (`GET /api/auditories`). S
 
 El desplegable «Seleccionar auditoría» mostra cada auditoria amb el **nom del centre i la data** (p. ex. «BARCELONA CENTRO — 2026/11/20»). El que s'exporta depèn del que s'hi triï:
 
-| Selecció | «Mostrar datos pelados» / «COPIAR» | Botó «EXPORTAR» |
+| Selecció | JSON a la pantalla / «COPIAR» | Botó «EXPORTAR» |
 | --- | --- | --- |
 | *todas las auditorias* (o res) | Totes les auditories (llista JSON) | `auditorias.zip` (o `.json`) amb totes les auditories |
 | Una auditoria | Només aquella auditoria (objecte JSON) | `auditoria_<centre>_<data>.zip` (o `.json`) amb només aquella auditoria (sense accents ni espais al nom) |
@@ -136,7 +154,9 @@ Fa servir `AuditoriaLayout`, amb una pestanya per a cada apartat de la check lis
 
 El menú lateral també ofereix:
 
-- **CheckList PDF** (`/auditoria/checkList`): genera el PDF de la check list v.15. Hi ha una opció antiga basada en pdfmake (`/auditoria/pdf`), que està desactivada al menú.
+- **CheckList PDF** (`/auditoria/checkList`): genera el PDF de la check list v.15. El botó **Descargar** el desa com a `checklist_<centre>_<data>.pdf`. A l'ordinador, a més, se'n mostra la vista prèvia. Al mòbil només hi ha la descàrrega, perquè Chrome d'Android no mostra PDFs dins de la pàgina: un cop baixat, s'obre des de la notificació o des de la carpeta Descargas. Hi ha una opció antiga basada en pdfmake (`/auditoria/pdf`), que està desactivada al menú.
+- **Abrir en el móvil**: el mateix codi QR que al menú del llistat.
+- **Exportar esta auditoría** (`/exportar?auditoria=<uidAuditoria>`): obre [Exportar](#exportar) només per a l'auditoria que s'està editant: no hi ha desplegable per triar-ne una altra, i s'hi mostren el centre i la data. Si no es troba l'auditoria, els botons queden desactivats (mai s'exporten totes).
 - **Frases Informe** (`/auditoria/frases`): proposa frases per a l'informe segons les respostes.
 - **Guardar**: desa totes les auditories al servidor (`PUT /api/auditories`) i a `localStorage`. Si el servidor no respon, surt un avís taronja i només es desen en local.
 

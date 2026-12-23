@@ -39,7 +39,8 @@
 	      </template>
 
 
-	      <q-tr slot="body" slot-scope="props" :props="props">
+	      <!-- Clicant la fila s'obre l'auditoria per editar-la -->
+	      <q-tr slot="body" slot-scope="props" :props="props" class="aud-taula__fila" @click.native="editarAuditoria(props.row)">
 
 	        <!-- columna data -->
 	        <q-td key="data" :props="props">
@@ -51,10 +52,9 @@
 	          {{ props.row.dadesCentre.nomCentre }}
 	        </q-td>
 
-	        <!-- columna amb botons edicio i eliminar -->
+	        <!-- columna amb el boto eliminar (.stop: que no obri l'auditoria) -->
 	        <q-td key="idAuditoria" :props="props" >
-	          <q-btn size="sm" round flat color="primary" icon="edit" @click="editarAuditoria(props.row)" class="q-mr-xs" />
-	          <q-btn size="sm" round flat color="negative" icon="delete_outline" @click="eliminarAuditoria(props.row)"  />
+	          <q-btn size="sm" round flat color="negative" icon="delete_outline" @click.stop="eliminarAuditoria(props.row)" aria-label="Eliminar auditoría" />
 	        </q-td>
 
 	      </q-tr>

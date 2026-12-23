@@ -20,6 +20,9 @@
         <!-- Fotos pendents d'enviar (nomes es veu si n'hi ha) -->
         <cmp_cuaFotos />
 
+        <!-- Pantalla completa (nomes al mobil) -->
+        <cmp_botoPantallaCompleta />
+
         <q-btn
           flat
           dense
@@ -110,6 +113,17 @@
         </q-item>
 
 
+        <!-- Exporta nomes l'auditoria activa (la pantalla Exportar la preselecciona per uid) -->
+        <q-item v-if="uidAuditoriaActiva" :to="{ path: '/exportar', query: { auditoria: uidAuditoriaActiva } }">
+          <q-item-section avatar>
+            <q-icon name="file_download" />
+          </q-item-section>
+          <q-item-section>
+            <q-item-label>Exportar esta auditoría</q-item-label>
+            <q-item-label caption>{{ nomAuditoriaActiva }}</q-item-label>
+          </q-item-section>
+        </q-item>
+
         <q-item to="/auditoria/frases">
           <q-item-section avatar>
             <q-icon name="description" />
@@ -120,10 +134,23 @@
           </q-item-section>
         </q-item>
 
+        <!-- Codi QR amb l'adreca de l'app a la xarxa (per obrir-la al mobil) -->
+        <q-item clickable @click="qrMobil = true">
+          <q-item-section avatar>
+            <q-icon name="smartphone" />
+          </q-item-section>
+          <q-item-section>
+            <q-item-label>Abrir en el móvil</q-item-label>
+            <q-item-label caption>Código QR con la dirección de la app</q-item-label>
+          </q-item-section>
+        </q-item>
+
 
 
       </q-list>
     </q-drawer>
+
+    <cmp_qrMobil v-model="qrMobil" />
 
     <q-page-container class="aud-pagina">
       <!-- Nomes es pinta el formulari quan hi ha una auditoria activa (despres de recarregar, cal recuperar-la) -->
@@ -146,13 +173,16 @@ import { carregarAuditories } from "../js/carregarAuditories"
 // (sessionStorage es per pestanya: dues pestanyes poden tenir auditories diferents obertes)
 const CLAU_AUDITORIA_ACTIVA = "uidAuditoriaActiva"
 import cmp_cuaFotos from "../components/cuaFotos"
+import cmp_qrMobil from "../components/qrMobil"
+import cmp_botoPantallaCompleta from "../components/botoPantallaCompleta"
 
 export default {
   name: 'MyLayout',
-  components: { cmp_cuaFotos },
+  components: { cmp_cuaFotos, cmp_qrMobil, cmp_botoPantallaCompleta },
   data () {
     return {
-      leftDrawerOpen: false
+      leftDrawerOpen: false,
+      qrMobil: false
     }
   },
   created () {
@@ -231,6 +261,12 @@ export default {
     },
     uidAuditoriaActiva: function () {
       return this.objAuditoria ? this.objAuditoria.uidAuditoria : null
+    },
+    // "Centre — data" de l'auditoria activa (subtitol de l'opcio Exportar)
+    nomAuditoriaActiva: function () {
+      if (!this.objAuditoria) return ""
+      const dades = this.objAuditoria.dadesCentre || {}
+      return [dades.nomCentre || "(sin nombre)", dades.data].filter((p) => p).join("  —  ")
     },
 
   }

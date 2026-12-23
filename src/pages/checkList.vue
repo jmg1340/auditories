@@ -7,8 +7,25 @@
 		<div class="q-ma-sm text-h6 text-red" v-if="errorVisible">Hi ha hagut un problema a la càrrega de la pàgina {{ comptador }}</div>
 
 
+		<!-- PDF generat: es pot descarregar (al mobil es l'unica opcio que funciona) -->
+		<div v-if="blobPDF" class="column items-center q-mb-md q-px-md">
+			<q-btn
+				color="primary"
+				unelevated
+				no-caps
+				icon="file_download"
+				:label="'Descargar ' + nomFitxer"
+				@click="descarregar"
+			/>
+			<div v-if="esMobil" class="text-caption text-grey-7 q-mt-sm text-center">
+				Una vez descargado, ábrelo desde la notificación de descarga o desde la carpeta Descargas.
+			</div>
+		</div>
+
+		<!-- Vista previa: nomes a l'ordinador. Chrome d'Android no mostra PDFs dins d'un iframe
+		     (hi posa un boto "Obre" que no funciona amb el PDF generat al navegador) -->
 		<iframe id="iframe"
-			v-if="iframeVisible"
+			v-if="iframeVisible && !esMobil"
 			style="border: 1px solid black; text-align: center"
 			width="800"
 			height="1047"
@@ -19,6 +36,8 @@
 </template>
 
 <script>
+import { exportFile } from 'quasar'
+
 export default {
 	created(){
 		this.generarCheckList()
@@ -29,9 +48,25 @@ export default {
 			comptador: 0,
 			missatgeVisible: true,
 			iframeVisible: false,
-			errorVisible: false
+			errorVisible: false,
+			blobPDF: null,
+			esMobil: this.$q.platform.is.mobile === true
 		}
 	}, 
+
+	computed: {
+		// checklist_<centre>_<data>.pdf (sense accents ni espais)
+		nomFitxer: function () {
+			const mA = this.$store.state.mAuditoria
+			const auditoria = mA.auditories[mA.indexArrAuditories] || {}
+			const dades = auditoria.dadesCentre || {}
+			const nom = [dades.nomCentre, dades.data].filter((p) => p).join('_')
+				.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+				.replace(/[^A-Za-z0-9_-]+/g, '_')
+				.replace(/^_+|_+$/g, '')
+			return 'checklist' + (nom ? '_' + nom : '') + '.pdf'
+		}
+	},
 
 	methods:{
 		generarCheckList: function(){
@@ -160,13 +195,25 @@ export default {
 				})
  */
 
-			ctx.stream.on('finish', function () {
-				const iframe = document.getElementById('iframe');
-				iframe.src = ctx.stream.toBlobURL('application/pdf');
+			ctx.stream.on('finish', () => {
+				this.blobPDF = ctx.stream.toBlob('application/pdf')
+				// Vista previa (nomes a l'ordinador). L'iframe pot no existir encara: s'espera al seguent render
+				this.$nextTick(() => {
+					const iframe = document.getElementById('iframe')
+					if (iframe) iframe.src = URL.createObjectURL(this.blobPDF)
+				})
 			});
 
 			
 		}, // final generarCheckList
+
+		// Descarrega el PDF (al mobil Android, despres s'obre amb el visor de PDF del telefon)
+		descarregar: function () {
+			const estat = exportFile(this.nomFitxer, this.blobPDF, 'application/pdf')
+			if (estat !== true) {
+				this.$q.notify({ color: 'red-8', textColor: 'white', message: 'No se ha podido descargar el PDF', position: 'top' })
+			}
+		},
 
 
 

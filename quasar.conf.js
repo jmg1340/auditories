@@ -70,7 +70,8 @@ module.exports = function (ctx) {
         'QBadge',
         'QMenu',
         'QSpinner',
-        'QFile'
+        'QFile',
+        'QBtnToggle'
       ],
 
       directives: [
@@ -82,7 +83,8 @@ module.exports = function (ctx) {
       plugins: [
         'Notify',
         'LocalStorage',
-        'Dialog'
+        'Dialog',
+        'AppFullscreen'
       ]
     },
 
