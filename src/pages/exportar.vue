@@ -61,11 +61,10 @@ export default {
   created() {},
 
   watch: {
-    // /exportar?auditoria=<uid> (opcio "Exportar esta auditoría" del menu de l'auditoria):
-    // es preselecciona aquesta auditoria. Si s'ha recarregat la pagina, primer es carreguen les auditories.
-    // Sense el parametre (opcio "Exportar" del menu general) es torna a "todas las auditorias":
-    // Vue reaprofita la pagina quan nomes canvia la query, per aixo es vigila la ruta i no n'hi ha prou amb created().
-    "$route.query.auditoria": {
+    // /auditoria/exportar (opcio "Exportar esta auditoría" del menu de l'auditoria, dins d'AuditoriaLayout):
+    // nomes l'auditoria activa. A /exportar (menu general) es torna a "todas las auditorias".
+    // Es vigila (i no n'hi ha prou amb created()) perque Vue pot reaprofitar la pagina en canviar de ruta.
+    uidObjectiu: {
       immediate: true,
       handler(uid) {
         this.auditoriaNoTrobada = false;
@@ -223,7 +222,15 @@ export default {
 
 		// Opcio "Exportar esta auditoría" del menu de l'auditoria: nomes aquella, sense poder-ne triar d'altres
 		modeUnaAuditoria: function() {
-			return !!this.$route.query.auditoria
+			return this.$route.path === "/auditoria/exportar"
+		},
+
+		// uid de l'auditoria activa (nomes en mode d'una sola auditoria)
+		uidObjectiu: function() {
+			if (!this.modeUnaAuditoria) return null
+			const mA = this.$store.state.mAuditoria
+			const activa = mA.indexArrAuditories === null ? null : mA.auditories[mA.indexArrAuditories]
+			return activa ? activa.uidAuditoria : null
 		},
 
 		// En mode d'una sola auditoria, mentre no s'ha trobat (o si no existeix) no es pot exportar ni copiar:

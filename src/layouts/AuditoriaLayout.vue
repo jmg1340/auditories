@@ -113,8 +113,8 @@
         </q-item>
 
 
-        <!-- Exporta nomes l'auditoria activa (la pantalla Exportar la preselecciona per uid) -->
-        <q-item v-if="uidAuditoriaActiva" :to="{ path: '/exportar', query: { auditoria: uidAuditoriaActiva } }">
+        <!-- Exporta nomes l'auditoria activa, sense sortir de la capçalera de l'auditoria -->
+        <q-item v-if="uidAuditoriaActiva" to="/auditoria/exportar">
           <q-item-section avatar>
             <q-icon name="file_download" />
           </q-item-section>

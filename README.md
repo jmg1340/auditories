@@ -156,7 +156,7 @@ El menú lateral també ofereix:
 
 - **CheckList PDF** (`/auditoria/checkList`): genera el PDF de la check list v.15. El botó **Descargar** el desa com a `checklist_<centre>_<data>.pdf`. A l'ordinador, a més, se'n mostra la vista prèvia. Al mòbil només hi ha la descàrrega, perquè Chrome d'Android no mostra PDFs dins de la pàgina: un cop baixat, s'obre des de la notificació o des de la carpeta Descargas. Hi ha una opció antiga basada en pdfmake (`/auditoria/pdf`), que està desactivada al menú.
 - **Abrir en el móvil**: el mateix codi QR que al menú del llistat.
-- **Exportar esta auditoría** (`/exportar?auditoria=<uidAuditoria>`): obre [Exportar](#exportar) només per a l'auditoria que s'està editant: no hi ha desplegable per triar-ne una altra, i s'hi mostren el centre i la data. Si no es troba l'auditoria, els botons queden desactivats (mai s'exporten totes).
+- **Exportar esta auditoría** (`/auditoria/exportar`): obre [Exportar](#exportar), sense sortir de les pestanyes de l'auditoria, només per a l'auditoria que s'està editant: no hi ha desplegable per triar-ne una altra, i s'hi mostren el centre i la data. Si no es troba l'auditoria, els botons queden desactivats (mai s'exporten totes).
 - **Frases Informe** (`/auditoria/frases`): proposa frases per a l'informe segons les respostes.
 - **Guardar**: desa totes les auditories al servidor (`PUT /api/auditories`) i a `localStorage`. Si el servidor no respon, surt un avís taronja i només es desen en local.
 

@@ -55,6 +55,14 @@ const routes = [
     ]
   },
   {
+    // "Exportar esta auditoría": la pantalla Exportar, nomes amb l'auditoria activa
+    path: '/auditoria/exportar',
+    component: () => import('layouts/AuditoriaLayout.vue'),
+    children: [
+      { path: '', component: () => import('pages/exportar.vue') }
+    ]
+  },
+  {
     path: '/auditoria/checkList',
     component: () => import('layouts/AuditoriaLayout.vue'),
     children: [
