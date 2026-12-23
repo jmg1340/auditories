@@ -1,6 +1,6 @@
 # App auditories
 
-Aplicació web (Quasar 1 / Vue 2) per fer **auditories internes DTIC als centres** amb una check list. Un servidor petit al portàtil ([`servidor/server.js`](servidor/server.js)) serveix l'app i en desa les dades, perquè el portàtil i el mòbil comparteixin les mateixes auditories (vegeu [Dades compartides](#dades-compartides-portàtil-i-mòbil)). A més, cada navegador en guarda una còpia a `localStorage`, i les dades es poden exportar o importar en JSON. A partir de les respostes, genera el PDF de la check list (plantilla v.14) i proposa frases per a l'informe.
+Aplicació web (Quasar 1 / Vue 2) per fer **auditories internes DTIC als centres** amb una check list. Un servidor petit al portàtil ([`servidor/server.js`](servidor/server.js)) serveix l'app i en desa les dades, perquè el portàtil i el mòbil comparteixin les mateixes auditories (vegeu [Dades compartides](#dades-compartides-portàtil-i-mòbil)). A més, cada navegador en guarda una còpia a `localStorage`, i les dades es poden exportar o importar en JSON. A partir de les respostes, genera el PDF de la check list (plantilla v.15) i proposa frases per a l'informe.
 
 ## Requisits i posada en marxa
 
@@ -136,7 +136,7 @@ Fa servir `AuditoriaLayout`, amb una pestanya per a cada apartat de la check lis
 
 El menú lateral també ofereix:
 
-- **CheckList PDF** (`/auditoria/checkList`): genera el PDF de la check list v.14. Hi ha una opció antiga basada en pdfmake (`/auditoria/pdf`), que està desactivada al menú.
+- **CheckList PDF** (`/auditoria/checkList`): genera el PDF de la check list v.15. Hi ha una opció antiga basada en pdfmake (`/auditoria/pdf`), que està desactivada al menú.
 - **Frases Informe** (`/auditoria/frases`): proposa frases per a l'informe segons les respostes.
 - **Guardar**: desa totes les auditories al servidor (`PUT /api/auditories`) i a `localStorage`. Si el servidor no respon, surt un avís taronja i només es desen en local.
 
@@ -159,14 +159,14 @@ src/
 │   └── AuditoriaLayout.vue        # layout d'edició amb pestanyes
 ├── pages/
 │   ├── Index.vue, importar.vue, exportar.vue, apunts.vue, carregarAuditoria.vue, proves.vue
-│   ├── checkList.vue              # generador del PDF v.14
+│   ├── checkList.vue              # generador del PDF v.15
 │   ├── auditoria/                 # un fitxer per apartat de la check list
 │   ├── pdfMake/, pdfMake2/        # generador PDF antic amb pdfmake (definicions de document dd0X_*.js)
 ├── components/                    # camps de formulari reutilitzables (inputSiNo, inputText, inputData,
 │                                  #   inputOpcions*, inputCheckBox, inputSiNoObsrv), títols, rack, ajudes
 ├── store/
 │   └── modul-auditoria/           # mòdul Vuex amb namespace `mAuditoria`
-│       ├── _plantillaAuditoria.js # PLANTILLA (v.14) de l'objecte auditoria
+│       ├── _plantillaAuditoria.js # PLANTILLA (v.15) de l'objecte auditoria
 │       ├── _plantillaRack.js      # plantilla d'un rack (sala de comunicacions)
 │       ├── old/                   # plantilles v.13
 │       └── state / mutations / actions / getters
@@ -202,7 +202,7 @@ Els components `input*` reben `arrCamps`, que és la ruta de la propietat com a 
 
 Les auditories desades abans del canvi es poden posar al dia amb **Exportar (todas las auditorias) → Importar (Sustituir TODAS)**: la importació completa les propietats que falten a partir de la plantilla ([src/js/completarAuditoria.js](src/js/completarAuditoria.js)).
 
-### Generació del PDF (v.14)
+### Generació del PDF (v.15)
 
 `checkList.vue` crea un document A4 amb `canvas2pdf` + `pdfkit` + `blob-stream`. Per a cada pàgina, posa de fons la imatge `paginesJPG/paginaXX.jpg` i crida la funció global `pintaPaginaXX(ctx, auditoria)`, que escriu textos i marques en coordenades fixes. El resultat es mostra en un `iframe`. Aquests scripts són globals perquè es carreguen des de `index.template.html`.
 
@@ -213,6 +213,6 @@ Quan es prem **Guardar**, les dades es desen al servidor del portàtil (`dades/a
 ## Notes
 
 - Interfície en castellà; codi i comentaris en català.
-- `src/store/modul-auditoria/__auditoriaPlantillaJMG.js`, `old/` i `pages/pdfMake*` es conserven com a referència o per compatibilitat.
+- `src/store/modul-auditoria/old/` (amb `__auditoriaPlantillaJMG.js`) i `pages/pdfMake*` es conserven com a referència o per compatibilitat.
 - El `package.json` té la clau `scripts` duplicada: la segona (`dev`/`build`) sobreescriu la primera (`test`).
 - Configuració de Quasar: [`quasar.conf.js`](quasar.conf.js) ([documentació](https://v1.quasar.dev/quasar-cli/quasar-conf-js)).
