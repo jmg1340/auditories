@@ -123,6 +123,8 @@ function pintaPagina08 (ctx, oAudit){
 	new Cercle(ctx.doc, 299.0, 549.0, !objTS.connectatCorrent && objTS.connectatCorrent != null).pinta()
 
 	new Cercle(ctx.doc, 335.0, 568.0, objTS.instruccionsProperes).pinta()
+	ctx.doc.text(oAudit.comunicacionsUnificades.auricularsRecanvi.observacions, 333.0, 634.0 - 8);
+	ctx.doc.text(oAudit.comunicacionsUnificades.telefonSupervivencia.observacions, 348.0, 375.0 - 8);
 	new Cercle(ctx.doc, 370.0, 568.0, !objTS.instruccionsProperes && objTS.instruccionsProperes != null).pinta()
 
 
@@ -130,8 +132,8 @@ function pintaPagina08 (ctx, oAudit){
 	/* -- auriculars */
 	let objAR = oAudit.comunicacionsUnificades.auricularsRecanvi
 
-	new Cercle(ctx.doc, 229.0, 630.0, objAR.existeix).pinta()
-	new Cercle(ctx.doc, 264.0, 630.0, !objAR.existeix && objAR.existeix != null).pinta()
+	new Cercle(ctx.doc, 185.0, 629.0, objAR.existeix).pinta()
+	new Cercle(ctx.doc, 221.0, 630.0, !objAR.existeix && objAR.existeix != null).pinta()
 	// new Quadrat(ctx.doc, 291.0, 672.0, !!objAR.observacions).pinta() // !! converteix un string a boolean; "" es false;
 	// ctx.doc.text(objAR.observacions, 356.0, 676.0 - 8);	
 

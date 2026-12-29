@@ -404,64 +404,19 @@
 								ALTRES ELEMENTS
 							</q-card-section>
 							<q-card-section>
-								<cmp_inputText etiqueta="Elemento1:" arrCamps="['instalacionsComunicacions', 'sala', 'SAI', 'altresElements', 'element1', 'nom']" />
+								<!-- Cada element amb les seves connexions en un bloc propi -->
+								<div v-for="n in 6" :key="'element' + n" class="aud-element">
+									<div class="aud-element__titol">Elemento {{ n }}</div>
 
-								<cmp_inputOpcionsMultipleResposta
-									etiqueta="Conexiones:"
-									arrEtiquetes="['SAI', 'R. Limpia', 'R. Sucia', 'Sin verificar']"
-									arrArrelCamps="['instalacionsComunicacions', 'sala', 'SAI', 'altresElements', 'element1', 'connexio']"
-									arrCampsFinals="['SAI', 'RNeta', 'RBruta', 'SenseVerificar']"
-								/>
-							</q-card-section>
-							<q-card-section>
-								<cmp_inputText etiqueta="Elemento2:" arrCamps="['instalacionsComunicacions', 'sala', 'SAI', 'altresElements', 'element2', 'nom']" />
+									<cmp_inputText etiqueta="Nombre:" :arrCamps="`['instalacionsComunicacions', 'sala', 'SAI', 'altresElements', 'element${n}', 'nom']`" />
 
-								<cmp_inputOpcionsMultipleResposta
-									etiqueta="Conexiones:"
-									arrEtiquetes="['SAI', 'R. Limpia', 'R. Sucia', 'Sin verificar']"
-									arrArrelCamps="['instalacionsComunicacions', 'sala', 'SAI', 'altresElements', 'element2', 'connexio']"
-									arrCampsFinals="['SAI', 'RNeta', 'RBruta', 'SenseVerificar']"
-								/>
-							</q-card-section>
-							<q-card-section>
-								<cmp_inputText etiqueta="Elemento3:" arrCamps="['instalacionsComunicacions', 'sala', 'SAI', 'altresElements', 'element3', 'nom']" />
-
-								<cmp_inputOpcionsMultipleResposta
-									etiqueta="Conexiones:"
-									arrEtiquetes="['SAI', 'R. Limpia', 'R. Sucia', 'Sin verificar']"
-									arrArrelCamps="['instalacionsComunicacions', 'sala', 'SAI', 'altresElements', 'element3', 'connexio']"
-									arrCampsFinals="['SAI', 'RNeta', 'RBruta', 'SenseVerificar']"
-								/>
-							</q-card-section>
-							<q-card-section>
-								<cmp_inputText etiqueta="Elemento4:" arrCamps="['instalacionsComunicacions', 'sala', 'SAI', 'altresElements', 'element4', 'nom']" />
-
-								<cmp_inputOpcionsMultipleResposta
-									etiqueta="Conexiones:"
-									arrEtiquetes="['SAI', 'R. Limpia', 'R. Sucia', 'Sin verificar']"
-									arrArrelCamps="['instalacionsComunicacions', 'sala', 'SAI', 'altresElements', 'element4', 'connexio']"
-									arrCampsFinals="['SAI', 'RNeta', 'RBruta', 'SenseVerificar']"
-								/>
-							</q-card-section>
-							<q-card-section>
-								<cmp_inputText etiqueta="Elemento5:" arrCamps="['instalacionsComunicacions', 'sala', 'SAI', 'altresElements', 'element5', 'nom']" />
-
-								<cmp_inputOpcionsMultipleResposta
-									etiqueta="Conexiones:"
-									arrEtiquetes="['SAI', 'R. Limpia', 'R. Sucia', 'Sin verificar']"
-									arrArrelCamps="['instalacionsComunicacions', 'sala', 'SAI', 'altresElements', 'element5', 'connexio']"
-									arrCampsFinals="['SAI', 'RNeta', 'RBruta', 'SenseVerificar']"
-								/>
-							</q-card-section>
-							<q-card-section>
-								<cmp_inputText etiqueta="Elemento6:" arrCamps="['instalacionsComunicacions', 'sala', 'SAI', 'altresElements', 'element6', 'nom']" />
-
-								<cmp_inputOpcionsMultipleResposta
-									etiqueta="Conexiones:"
-									arrEtiquetes="['SAI', 'R. Limpia', 'R. Sucia', 'Sin verificar']"
-									arrArrelCamps="['instalacionsComunicacions', 'sala', 'SAI', 'altresElements', 'element6', 'connexio']"
-									arrCampsFinals="['SAI', 'RNeta', 'RBruta', 'SenseVerificar']"
-								/>
+									<cmp_inputOpcionsMultipleResposta
+										etiqueta="Conexiones:"
+										arrEtiquetes="['SAI', 'R. Limpia', 'R. Sucia', 'Sin verificar']"
+										:arrArrelCamps="`['instalacionsComunicacions', 'sala', 'SAI', 'altresElements', 'element${n}', 'connexio']`"
+										arrCampsFinals="['SAI', 'RNeta', 'RBruta', 'SenseVerificar']"
+									/>
+								</div>
 							</q-card-section>
 
 

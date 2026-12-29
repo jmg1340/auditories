@@ -47,102 +47,23 @@
 								TABLETS
 							</q-card-section>
 							<q-card-section>
-								<cmp_inputText
-									etiqueta="TABLET 1 codigo (sin 'FB'):"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't1', 'codi']"
-								/>
-								<cmp_inputText
-									etiqueta="TABLET 1 ubicación:"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't1', 'ubicacio']"
-								/>
-								<cmp_inputText
-									etiqueta="TABLET 1 observación:"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't1', 'observacions']"
-								/>
-							</q-card-section>
-							<q-card-section>
-								<cmp_inputText
-									etiqueta="TABLET 2 codigo (sin 'FB'):"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't2', 'codi']"
-								/>
-								<cmp_inputText
-									etiqueta="TABLET 2 ubicación:"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't2', 'ubicacio']"
-								/>
-								<cmp_inputText
-									etiqueta="TABLET 2 observación:"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't2', 'observacions']"
-								/>
-							</q-card-section>
-							<q-card-section>
-								<cmp_inputText
-									etiqueta="TABLET 3 codigo (sin 'FB'):"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't3', 'codi']"
-								/>
-								<cmp_inputText
-									etiqueta="TABLET 3 ubicación:"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't3', 'ubicacio']"
-								/>
-								<cmp_inputText
-									etiqueta="TABLET 3 observación:"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't3', 'observacions']"
-								/>
-							</q-card-section>
-							<q-card-section>
-								<cmp_inputText
-									etiqueta="TABLET 4 codigo (sin 'FB'):"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't4', 'codi']"
-								/>
-								<cmp_inputText
-									etiqueta="TABLET 4 ubicación:"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't4', 'ubicacio']"
-								/>
-								<cmp_inputText
-									etiqueta="TABLET 4 observación:"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't4', 'observacions']"
-								/>
-							</q-card-section>
-							<q-card-section>
-								<cmp_inputText
-									etiqueta="TABLET 5 codigo (sin 'FB'):"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't5', 'codi']"
-								/>
-								<cmp_inputText
-									etiqueta="TABLET 5 ubicación:"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't5', 'ubicacio']"
-								/>
-								<cmp_inputText
-									etiqueta="TABLET 5 observación:"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't5', 'observacions']"
-								/>
-							</q-card-section>
-							<q-card-section>
-								<cmp_inputText
-									etiqueta="TABLET 6 codigo (sin 'FB'):"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't6', 'codi']"
-								/>
-								<cmp_inputText
-									etiqueta="TABLET 6 ubicación:"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't6', 'ubicacio']"
-								/>
-								<cmp_inputText
-									etiqueta="TABLET 6 observación:"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't6', 'observacions']"
-								/>
-							</q-card-section>
-							<q-card-section>
-								<cmp_inputText
-									etiqueta="TABLET 7 codigo (sin 'FB'):"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't7', 'codi']"
-								/>
-								<cmp_inputText
-									etiqueta="TABLET 7 ubicación:"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't7', 'ubicacio']"
-								/>
-								<cmp_inputText
-									etiqueta="TABLET 7 observación:"
-									arrCamps="['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't7', 'observacions']"
-								/>
+								<!-- Cada tablet amb el seu codi, ubicacio i observacio en un bloc propi -->
+								<div v-for="n in 7" :key="'t' + n" class="aud-element">
+									<div class="aud-element__titol">TABLET {{ n }}</div>
+
+									<cmp_inputText
+										etiqueta="Código (sin 'FB'):"
+										:arrCamps="`['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't${n}', 'codi']`"
+									/>
+									<cmp_inputText
+										etiqueta="Ubicación:"
+										:arrCamps="`['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't${n}', 'ubicacio']`"
+									/>
+									<cmp_inputText
+										etiqueta="Observación:"
+										:arrCamps="`['instalacionsComunicacions', 'firmaBiometrica', 'tablets', 't${n}', 'observacions']`"
+									/>
+								</div>
 							</q-card-section>
 						</q-card>
 						

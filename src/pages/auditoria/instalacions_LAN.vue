@@ -162,54 +162,19 @@
 								APs
 							</q-card-section>
 							<q-card-section>
-								<cmp_inputText
-									etiqueta="AP1 ubicación:"
-									arrCamps="['instalacionsComunicacions', 'LAN', 'wifiAPs', 'APs', 'AP1', 'ubicacio']"
-								/>
-								<cmp_inputText
-									etiqueta="AP1 observación:"
-									arrCamps="['instalacionsComunicacions', 'LAN', 'wifiAPs', 'APs', 'AP1', 'observacions']"
-								/>
-							</q-card-section>
-							<q-card-section>
-								<cmp_inputText
-									etiqueta="AP2 ubicación:"
-									arrCamps="['instalacionsComunicacions', 'LAN', 'wifiAPs', 'APs', 'AP2', 'ubicacio']"
-								/>
-								<cmp_inputText
-									etiqueta="AP2 observación:"
-									arrCamps="['instalacionsComunicacions', 'LAN', 'wifiAPs', 'APs', 'AP2', 'observacions']"
-								/>
-							</q-card-section>
-							<q-card-section>
-								<cmp_inputText
-									etiqueta="AP3 ubicación:"
-									arrCamps="['instalacionsComunicacions', 'LAN', 'wifiAPs', 'APs', 'AP3', 'ubicacio']"
-								/>
-								<cmp_inputText
-									etiqueta="AP3 observación:"
-									arrCamps="['instalacionsComunicacions', 'LAN', 'wifiAPs', 'APs', 'AP3', 'observacions']"
-								/>
-							</q-card-section>
-							<q-card-section>
-								<cmp_inputText
-									etiqueta="AP4 ubicación:"
-									arrCamps="['instalacionsComunicacions', 'LAN', 'wifiAPs', 'APs', 'AP4', 'ubicacio']"
-								/>
-								<cmp_inputText
-									etiqueta="AP4 observación:"
-									arrCamps="['instalacionsComunicacions', 'LAN', 'wifiAPs', 'APs', 'AP4', 'observacions']"
-								/>
-							</q-card-section>
-							<q-card-section>
-								<cmp_inputText
-									etiqueta="AP5 ubicación:"
-									arrCamps="['instalacionsComunicacions', 'LAN', 'wifiAPs', 'APs', 'AP5', 'ubicacio']"
-								/>
-								<cmp_inputText
-									etiqueta="AP5 observación:"
-									arrCamps="['instalacionsComunicacions', 'LAN', 'wifiAPs', 'APs', 'AP5', 'observacions']"
-								/>
+								<!-- Cada AP amb la seva ubicacio i observacio en un bloc propi -->
+								<div v-for="n in 5" :key="'AP' + n" class="aud-element">
+									<div class="aud-element__titol">AP {{ n }}</div>
+
+									<cmp_inputText
+										etiqueta="Ubicación:"
+										:arrCamps="`['instalacionsComunicacions', 'LAN', 'wifiAPs', 'APs', 'AP${n}', 'ubicacio']`"
+									/>
+									<cmp_inputText
+										etiqueta="Observación:"
+										:arrCamps="`['instalacionsComunicacions', 'LAN', 'wifiAPs', 'APs', 'AP${n}', 'observacions']`"
+									/>
+								</div>
 							</q-card-section>
 						</q-card>
 						

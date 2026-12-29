@@ -535,6 +535,7 @@ export default {
       nivellBateria: null,
       connectatCorrent: null,
       instruccionsProperes: null,
+      observacions: null,
       // observacions: null,
     },
 

@@ -108,11 +108,10 @@
 
 					<q-card-section>
 
-						<cmp_inputSiNo
+						<cmp_inputSiNoObsrv
 							etiqueta="Existe ?"
-              etiqV="Si"
-              etiqF="No"
 							arrCamps="['comunicacionsUnificades', 'telefonSupervivencia', 'existeix']"
+							arrCampsDos="['comunicacionsUnificades', 'telefonSupervivencia', 'observacions']"
 						/>
 
 						<cmp_inputText
