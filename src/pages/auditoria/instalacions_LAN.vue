@@ -4,6 +4,20 @@
       <q-card class="aud-targeta">
         <cmp_Titol1 titol="LAN" />
 
+        <!-- SEDE -->
+
+        <q-card class="col-sm-6 col q-mb-md">
+          <cmp_Titol2 titol="Sede" />
+
+          <q-card-section>
+            <cmp_inputOpcionsUnicaResposta
+              etiqueta="Tipología sede:"
+              propOpcions="tipologiaSede"
+              arrCamps="['instalacionsComunicacions', 'LAN', 'tipologia_sede']"
+            />
+          </q-card-section>
+        </q-card>
+
         <!-- EQUIPOS -->
 
         <q-card class="col-sm-6 col q-mb-md">

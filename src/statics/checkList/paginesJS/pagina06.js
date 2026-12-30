@@ -44,9 +44,10 @@ function pintaPagina06 (ctx, oAudit){
 	/* -- Switchs */
 	let objSW = oAudit.instalacionsComunicacions.LAN
 
-	new Cercle(ctx.doc, 229.0, 260.0, objSW.SWidentificats.existeix).pinta()
-	new Cercle(ctx.doc, 264.0, 260.0, !objSW.SWidentificats.existeix && objSW.SWidentificats.existeix != null).pinta()
-	ctx.doc.text(objSW.SWidentificats.observacions, 372.0, 264.0 - 8);
+	new Cercle(ctx.doc, 229.0, 282.0, objSW.SWidentificats.existeix).pinta()
+	ctx.doc.text(oAudit.instalacionsComunicacions.LAN.tipologia_sede, 139.0, 188.0 - 8);
+	new Cercle(ctx.doc, 264.0, 282.0, !objSW.SWidentificats.existeix && objSW.SWidentificats.existeix != null).pinta()
+	ctx.doc.text(objSW.SWidentificats.observacions, 372.0, 286.0 - 8);
 
 
 	/* -- APs wifi */
@@ -157,18 +158,18 @@ function pintaPagina06 (ctx, oAudit){
 
 
 
-	new Quadrat(ctx.doc, 139.0, 185.0, oAudit.instalacionsComunicacions.LAN.equips.NFS_Cisco2911).pinta()
-	new Quadrat(ctx.doc, 140.0, 198.0, oAudit.instalacionsComunicacions.LAN.equips.NFS_Tiny).pinta()
-	new Quadrat(ctx.doc, 139.0, 210.0, oAudit.instalacionsComunicacions.LAN.equips.NFS_RaspBerry).pinta()
-	new Quadrat(ctx.doc, 256.0, 185.0, oAudit.instalacionsComunicacions.LAN.equips.Switch1).pinta()
-	new Quadrat(ctx.doc, 256.0, 198.0, oAudit.instalacionsComunicacions.LAN.equips.Switch2).pinta()
-	new Quadrat(ctx.doc, 256.0, 211.0, oAudit.instalacionsComunicacions.LAN.equips.Switch3).pinta()
-	new Quadrat(ctx.doc, 256.0, 222.0, oAudit.instalacionsComunicacions.LAN.equips.Switch4).pinta()
-	new Quadrat(ctx.doc, 256.0, 235.0, oAudit.instalacionsComunicacions.LAN.equips.Switch5).pinta()
-	new Quadrat(ctx.doc, 336.0, 186.0, oAudit.instalacionsComunicacions.LAN.equips.CM_Pal).pinta()
-	new Quadrat(ctx.doc, 336.0, 197.0, oAudit.instalacionsComunicacions.LAN.equips.CM_Bkp).pinta()
-	new Quadrat(ctx.doc, 435.0, 186.0, oAudit.instalacionsComunicacions.LAN.equips.RouterCisco1100).pinta()
-	new Quadrat(ctx.doc, 434.0, 197.0, oAudit.instalacionsComunicacions.LAN.equips.RouterCisco1121).pinta()
-	new Quadrat(ctx.doc, 435.0, 210.0, oAudit.instalacionsComunicacions.LAN.equips.RouterCiscoASR920).pinta()
-	new Quadrat(ctx.doc, 435.0, 222.0, oAudit.instalacionsComunicacions.LAN.equips.RouterMikrotik).pinta()
+	new Quadrat(ctx.doc, 139.0, 207.0, oAudit.instalacionsComunicacions.LAN.equips.NFS_Cisco2911).pinta()
+	new Quadrat(ctx.doc, 140.0, 220.0, oAudit.instalacionsComunicacions.LAN.equips.NFS_Tiny).pinta()
+	new Quadrat(ctx.doc, 139.0, 232.0, oAudit.instalacionsComunicacions.LAN.equips.NFS_RaspBerry).pinta()
+	new Quadrat(ctx.doc, 256.0, 207.0, oAudit.instalacionsComunicacions.LAN.equips.Switch1).pinta()
+	new Quadrat(ctx.doc, 256.0, 220.0, oAudit.instalacionsComunicacions.LAN.equips.Switch2).pinta()
+	new Quadrat(ctx.doc, 256.0, 233.0, oAudit.instalacionsComunicacions.LAN.equips.Switch3).pinta()
+	new Quadrat(ctx.doc, 256.0, 244.0, oAudit.instalacionsComunicacions.LAN.equips.Switch4).pinta()
+	new Quadrat(ctx.doc, 256.0, 257.0, oAudit.instalacionsComunicacions.LAN.equips.Switch5).pinta()
+	new Quadrat(ctx.doc, 336.0, 208.0, oAudit.instalacionsComunicacions.LAN.equips.CM_Pal).pinta()
+	new Quadrat(ctx.doc, 336.0, 219.0, oAudit.instalacionsComunicacions.LAN.equips.CM_Bkp).pinta()
+	new Quadrat(ctx.doc, 435.0, 208.0, oAudit.instalacionsComunicacions.LAN.equips.RouterCisco1100).pinta()
+	new Quadrat(ctx.doc, 434.0, 219.0, oAudit.instalacionsComunicacions.LAN.equips.RouterCisco1121).pinta()
+	new Quadrat(ctx.doc, 435.0, 232.0, oAudit.instalacionsComunicacions.LAN.equips.RouterCiscoASR920).pinta()
+	new Quadrat(ctx.doc, 435.0, 244.0, oAudit.instalacionsComunicacions.LAN.equips.RouterMikrotik).pinta()
 }

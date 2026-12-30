@@ -104,6 +104,11 @@ export default {
   			codisAlarma: [
   				{ etiq: "individuales", valor: "individuales",  color: "black"},
   				{ etiq: "generico", 		valor: "generico", 		color: "black"},
+  			],
+  			tipologiaSede: [
+  				{ etiq: "A - sedes grandes",  valor: "A - sedes grandes",  color: "black"},
+  				{ etiq: "B - sedes medianas", valor: "B - sedes medianas", color: "black"},
+  				{ etiq: "C - sedes pequeñas", valor: "C - sedes pequeñas", color: "black"},
   			]
   		}
   	}

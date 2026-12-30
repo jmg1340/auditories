@@ -355,6 +355,7 @@ export default {
 					},
 				},
       },
+      tipologia_sede: null,
 
     },
 		
