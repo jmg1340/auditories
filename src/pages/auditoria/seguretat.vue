@@ -266,7 +266,7 @@
 
 				<q-card class="col-sm-6 col q-mb-md">
 
-					<cmp_Titol2 titol="Mesas limpias" fotos="apartat__seguretat__mesesNetes">
+					<cmp_Titol2 titol="Mesas limpias">
 					<q-btn
 						dense
 						noCaps
@@ -281,14 +281,14 @@
 					<q-card-section>
 
 						<cmp_inputSiNoObsrv
-							etiqueta="DOCUMENTACIÓN SOBRE LAS MESAS ?"
+							fotos etiqueta="DOCUMENTACIÓN SOBRE LAS MESAS ?"
 							arrCamps="['seguretatInformacio', 'taulesNetes', 'documentacioSobreTaules', 'existeix']"
 							arrCampsDos="['seguretatInformacio', 'taulesNetes', 'documentacioSobreTaules', 'observacions']"
 							help="seguridad - documentacion mesas"
 						/>
 
 						<cmp_inputSiNoObsrv
-							etiqueta="DOCUMENTACIÓN EN IMPRESORAS ?"
+							fotos etiqueta="DOCUMENTACIÓN EN IMPRESORAS ?"
 							arrCamps="['seguretatInformacio', 'taulesNetes', 'documentacioImpresores', 'existeix']"
 							arrCampsDos="['seguretatInformacio', 'taulesNetes', 'documentacioImpresores', 'observacions']"
 							help="seguridad - documentacion impresoras"
@@ -368,7 +368,7 @@
 						/>
 
 						<cmp_inputSiNoObsrv
-							etiqueta="LETRERO INFORMATIVO?"
+							fotos etiqueta="LETRERO INFORMATIVO?"
 							arrCamps="['seguretatInformacio', 'videovigilancia', 'retol', 'existeix']"
 							arrCampsDos="['seguretatInformacio', 'videovigilancia', 'retol', 'observacions']"
 						/>

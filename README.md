@@ -79,8 +79,8 @@ Preguntes i apartats marcats:
   - pregunta: «Cartelería wifi?».
 - **CU:** Medios audiovisuales i Teléfono de supervivencia.
 - **Seguridad:**
-  - apartats: Destrucción de documentos, Orientación pantallas, Cartelería LOPD, Mesas limpias i Videovigilancia;
-  - preguntes: «Documento registro llaves?», «Evidencia?», «Existencia de soportes físicos?», «Custodia documentación sensible?», «Expedientes graves?», «Material baja inventario?», «GADA. Plan Continuidad Negocio?» i «GADA. Dependencias asociadas?».
+  - apartats: Destrucción de documentos, Orientación pantallas, Cartelería LOPD i Videovigilancia;
+  - preguntes: «Documento registro llaves?», «Documentación sobre las mesas?», «Documentación en impresoras?», «Evidencia?», «Letrero informativo?», «Existencia de soportes físicos?», «Custodia documentación sensible?», «Expedientes graves?», «Material baja inventario?», «GADA. Plan Continuidad Negocio?» i «GADA. Dependencias asociadas?».
 
 Detalls (funcionament, API i com marcar-ne de noves): [servidor/README.md](servidor/README.md#fotos-de-preguntes-i-apartats).
 
